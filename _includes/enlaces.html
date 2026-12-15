@@ -1,0 +1,14 @@
+<ul class="{{ include.clase }}">
+  {%- if site.autor.github %}
+  <li><a href="https://github.com/{{ site.autor.github }}">GitHub</a></li>
+  {%- endif %}
+  {%- if site.autor.npm %}
+  <li><a href="https://www.npmjs.com/~{{ site.autor.npm }}">npm</a></li>
+  {%- endif %}
+  {%- if site.autor.linkedin %}
+  <li><a href="{{ site.autor.linkedin }}">LinkedIn</a></li>
+  {%- endif %}
+  {%- if site.autor.email %}
+  <li><a href="mailto:{{ site.autor.email }}">{{ t.correo }}</a></li>
+  {%- endif %}
+</ul>

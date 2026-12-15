@@ -1,0 +1,79 @@
+---
+layout: "proyecto"
+title: "Substance_Export"
+description: "Preset de exportación de Substance Painter para el shader URP/Lit de Unity."
+permalink: "/proyectos/substance-export/"
+lang: "es"
+alterno: "/en/projects/substance-export/"
+github: "https://github.com/JaimeCamachoDev/Substance_Export"
+categoria: "Utilidades y recursos"
+categoria_id: "utilidades-y-recursos"
+topics: ["substance-painter", "texturing", "unity", "urp"]
+image: "/assets/previews/substance-export.jpg"
+tono: 341
+licencia: "MIT"
+actualizado: "2026-11-06"
+anterior: {"titulo": "EditorVideo", "url": "/proyectos/editorvideo/"}
+siguiente: {"titulo": "Tool_AppScript_OVRMetrics", "url": "/proyectos/tool-appscript-ovrmetrics/"}
+---
+{% raw %}
+
+<p dir="auto">🎨 Exportación de texturas para Unity URP/Lit</p>
+<p dir="auto">Este preset de Substance Painter está configurado específicamente para el shader Universal Render Pipeline/Lit (workflow metálico).
+Cada material exporta las siguientes texturas:</p>
+<h2 id="coloralpha-_basemap">ColorAlpha (_BaseMap)</h2>
+<ul dir="auto">
+<li>RGB: Albedo / Color base</li>
+<li>A: Opacidad (para materiales con transparencia o alpha clip)</li>
+<li>Import en Unity: sRGB activado</li>
+</ul>
+<h2 id="maskmap--_metallicglossmap">MaskMap  (_MetallicGlossMap)</h2>
+<ul dir="auto">
+<li>R: Metallic</li>
+<li>G: sin uso</li>
+<li>B: Ambient Occlusion</li>
+<li>A: Smoothness (1 – Roughness)</li>
+<li>Import en Unity: sRGB desactivado</li>
+<li>En el material Lit: fijar Smoothness Source = Metallic Alpha</li>
+</ul>
+<h2 id="normal-map-_bumpmap">Normal Map (_BumpMap)</h2>
+<ul dir="auto">
+<li>RGB: Normal map en espacio tangente (DirectX, canal verde no invertido)</li>
+<li>Import en Unity: marcar como Normal Map (Unity fuerza sRGB off)</li>
+</ul>
+<h2 id="emissionmap-_emissionmap-opcional">EmissionMap (_EmissionMap) (opcional)</h2>
+<ul dir="auto">
+<li>RGB: Emisión de color</li>
+<li>Import en Unity: sRGB activado</li>
+</ul>
+<h1 id="-recomendaciones-en-unity">🔧 Recomendaciones en Unity</h1>
+<ul dir="auto">
+<li>sRGB ON → Solo en texturas que representan colores visibles (BaseMap, Emission).</li>
+<li>sRGB OFF → Para texturas de datos (MetallicGloss, Occlusion, Normal).</li>
+<li>Normal maps: asegúrate de exportarlos como DirectX y marcar el import en Unity como Normal Map.</li>
+</ul>
+<h1 id="shader-urp-mas">Shader URP M.A.S.</h1>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/f93f22be-358d-40f6-a7fe-5beb27589b9d"><img loading="lazy" src="https://github.com/user-attachments/assets/f93f22be-358d-40f6-a7fe-5beb27589b9d" alt="Screenshot_1"></a></p>
+<p dir="auto">Shader para Unity URP
+Sistema MAS /MASAE: Se extraerán 3 texturas por material, (4 si este tiene emisivo)
+Textura 1 - MainTex , canales RGB, A si tiene opacidad (MASAE)
+Textura 2 - M.A.S.</p>
+<ul dir="auto">
+<li>M: Metallic, canal R</li>
+<li>A: Ambient occlusion, canal G</li>
+<li>S: Smoothnes, canal B  (Inverso de Roughness).
+Textura 3 - Normales, canales RGB
+OPCIONAL Textura 4 - Emissive, canales RGB</li>
+</ul>
+
+<h2 id="substance-export-template">Substance Export Template</h2>
+<p dir="auto">Copia los presets de exportación (<code>Export Substance/*.spexp</code>) en la carpeta de presets de usuario de Substance 3D Painter:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto"><pre class="notranslate"><code>%USERPROFILE%\Documents\Adobe\Adobe Substance 3D Painter\assets\export-presets
+</code></pre></div>
+<p dir="auto">(Si tienes Documentos en OneDrive, la ruta empieza por <code>%USERPROFILE%\OneDrive\Documentos\…</code>). Reinicia Painter y aparecerán en <strong>File → Export Textures → Output Templates</strong>.</p>
+<p dir="auto">Los shaders de Unity están en <code>MAS_Shader/</code> (<code>VZ_MAS.shadergraph</code> y <code>VZ_MASAE.shadergraph</code>) y <code>Resources/MeetMat.fbx</code> sirve para probarlos.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/04e4d969-f9b6-48ff-bdf2-724f9a1f6347"><img loading="lazy" src="https://github.com/user-attachments/assets/04e4d969-f9b6-48ff-bdf2-724f9a1f6347" alt="Screenshot_2"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/1aeb12aa-dd70-42aa-806e-e852e9ad1f77"><img loading="lazy" src="https://github.com/user-attachments/assets/1aeb12aa-dd70-42aa-806e-e852e9ad1f77" alt="Screenshot_3"></a></p>
+<h2 id="licencia">Licencia</h2>
+<p dir="auto"><a href="https://github.com/JaimeCamachoDev/Substance_Export/blob/main/LICENSE">MIT</a></p>
+{% endraw %}

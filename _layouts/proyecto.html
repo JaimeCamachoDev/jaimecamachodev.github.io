@@ -1,0 +1,106 @@
+---
+layout: default
+---
+{%- assign idioma = page.lang | default: "es" -%}
+{%- assign t = site.data.textos[idioma] -%}
+<article class="wrapper proyecto">
+  <nav class="migas" aria-label="{{ t.nav_portfolio }}">
+    <a href="{{ t.inicio | relative_url }}">{{ t.nav_portfolio }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ t.inicio | relative_url }}#{{ page.categoria_id }}">{{ page.categoria }}</a>
+  </nav>
+
+  <header class="proyecto-cabecera">
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.description %}
+    <p class="proyecto-desc">{{ page.description | escape }}</p>
+    {%- endif %}
+    <div class="acciones">
+      <a class="boton primario" href="{{ page.github }}">{{ t.ver_github }}</a>
+      {%- if page.paquete %}
+      <a class="boton" href="https://www.npmjs.com/package/{{ page.paquete.nombre }}">{{ t.ver_npm }} <span class="boton-dato">v{{ page.paquete.version }}</span></a>
+      {%- endif %}
+      {%- if page.web %}
+      <a class="boton" href="{{ page.web }}">{{ t.ver_web }}</a>
+      {%- endif %}
+    </div>
+  </header>
+
+  {%- if page.video %}
+  <div class="proyecto-media">
+    <video src="{{ page.video | relative_url }}" poster="{{ page.image | relative_url }}" autoplay muted loop playsinline></video>
+  </div>
+  {%- elsif page.image %}
+  <div class="proyecto-media">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">
+  </div>
+  {%- endif %}
+
+  <div class="proyecto-cuerpo">
+    <aside class="ficha">
+      <dl>
+        <dt>{{ t.ficha_categoria }}</dt>
+        <dd>{{ page.categoria }}</dd>
+        {%- if page.paquete %}
+        <dt class="ancho">{{ t.ficha_paquete }}</dt>
+        <dd class="ancho"><code>{{ page.paquete.nombre }}</code></dd>
+        {%- endif %}
+        {%- if page.licencia %}
+        <dt>{{ t.ficha_licencia }}</dt>
+        <dd>{{ page.licencia }}</dd>
+        {%- endif %}
+        {%- if page.actualizado %}
+        <dt>{{ t.ficha_actualizado }}</dt>
+        <dd><time datetime="{{ page.actualizado }}">{{ page.actualizado | date: t.fecha }}</time></dd>
+        {%- endif %}
+      </dl>
+      {%- if page.topics.size > 0 %}
+      <p class="ficha-titulo">{{ t.ficha_tecnologias }}</p>
+      <ul class="etiquetas">
+        {%- for topic in page.topics %}
+        <li>{{ topic }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if page.paquete %}
+      <p class="ficha-titulo">{{ t.instalar }}</p>
+      <p class="ficha-nota">{{ t.instalar_desc }}</p>
+      <div class="codigo">
+        <button type="button" class="copiar" data-copiado="{{ t.copiado }}">{{ t.copiar }}</button>
+<pre><code>{
+  "scopedRegistries": [
+    {
+      "name": "JaimeCamachoDev",
+      "url": "https://registry.npmjs.org",
+      "scopes": ["com.jaimecamachodev"]
+    }
+  ],
+  "dependencies": {
+    "{{ page.paquete.nombre }}": "{{ page.paquete.version }}"
+  }
+}</code></pre>
+      </div>
+      {%- endif %}
+    </aside>
+
+    <div class="readme">
+      {%- if t.readme_aviso != "" %}
+      <p class="aviso">{{ t.readme_aviso }}</p>
+      {%- endif %}
+      {{ content }}
+    </div>
+  </div>
+
+  <nav class="proyecto-nav" aria-label="{{ page.categoria }}">
+    {%- if page.anterior %}
+    <a class="proyecto-nav-ant" href="{{ page.anterior.url | relative_url }}"><span>← {{ t.anterior }}</span><strong>{{ page.anterior.titulo }}</strong></a>
+    {%- else %}
+    <a class="proyecto-nav-ant" href="{{ t.inicio | relative_url }}#proyectos"><span>←</span><strong>{{ t.todos }}</strong></a>
+    {%- endif %}
+    {%- if page.siguiente %}
+    <a class="proyecto-nav-sig" href="{{ page.siguiente.url | relative_url }}"><span>{{ t.siguiente }} →</span><strong>{{ page.siguiente.titulo }}</strong></a>
+    {%- else %}
+    <a class="proyecto-nav-sig" href="{{ t.inicio | relative_url }}#proyectos"><span>→</span><strong>{{ t.todos }}</strong></a>
+    {%- endif %}
+  </nav>
+</article>

@@ -2,14 +2,22 @@ title: Jaime Camacho · VFX & Unity
 description: Efectos visuales, shaders y herramientas para Unity
 url: "https://jaimecamachodev.github.io"
 theme: minima
+plugins:
+  - jekyll-seo-tag
 
 github_username: JaimeCamachoDev
 lang: es
 
-header_pages:
-  - _pages/about.md
-header_pages_en:
-  - _pages/about-en.md
+# Datos de contacto: salen en la cabecera, el pie y la página «Sobre mí».
+# Borra una línea para que ese enlace no aparezca.
+autor:
+  nombre: Jaime Camacho
+  github: JaimeCamachoDev
+  npm: jaimecamachodev
+  linkedin: "https://www.linkedin.com/in/jaime-camacho-navarro/"
+  email: "jaime.camacho.dev@gmail.com"
+  empresa: Virtual Zone
+  avatar: "https://avatars.githubusercontent.com/u/185974262?v=4&s=320"
 
 defaults:
   - scope:
@@ -25,3 +33,4 @@ exclude:
   - scripts/
   - Gemfile
   - Gemfile.lock
+  - assets/previews/manifest.json

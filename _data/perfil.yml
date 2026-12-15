@@ -1,0 +1,56 @@
+# Contenido de la página «Sobre mí» / «About» (plantilla _layouts/perfil.html).
+# El texto de presentación está en _pages/about.md y _pages/about-en.md.
+es:
+  rol: "Technical Artist y desarrollador de Unity"
+  lugar: "España"
+  areas_titulo: "En qué trabajo"
+  areas:
+    - titulo: "VFX y shaders"
+      texto: "Efectos visuales para URP con VFX Graph, Shader Graph, HLSL y sistemas de partículas."
+      enlace: "/#vfx-y-shaders"
+      ver: "Ver efectos"
+    - titulo: "Realidad virtual"
+      texto: "Demos para Meta Quest y optimización de rendimiento."
+      enlace: "/#demos-y-proyectos"
+      ver: "Ver demos"
+    - titulo: "Herramientas de editor"
+      texto: "Paquetes UPM publicados en npm para ordenar proyectos y acelerar la producción."
+      enlace: "/#herramientas-para-unity"
+      ver: "Ver herramientas"
+  stack_titulo: "Con qué trabajo"
+  stack:
+    - grupo: "Motor y plataformas"
+      items: ["Unity 6", "URP", "OpenXR", "Meta Quest"]
+    - grupo: "VFX y shaders"
+      items: ["VFX Graph", "Shader Graph", "HLSL", "Sistemas de partículas", "VAT"]
+    - grupo: "Herramientas"
+      items: ["C#", "UPM y npm", "GitHub Actions", "Substance Painter"]
+  contacto_titulo: "Contacto"
+  contacto_texto: "¿Tienes un proyecto entre manos o una duda sobre alguna de las herramientas? Escríbeme."
+en:
+  rol: "Technical Artist and Unity developer"
+  lugar: "Spain"
+  areas_titulo: "What I work on"
+  areas:
+    - titulo: "VFX and shaders"
+      texto: "Visual effects for URP with VFX Graph, Shader Graph, HLSL and particle systems."
+      enlace: "/en/#vfx-and-shaders"
+      ver: "See the effects"
+    - titulo: "Virtual reality"
+      texto: "Demos for Meta Quest and performance optimization."
+      enlace: "/en/#demos-and-projects"
+      ver: "See the demos"
+    - titulo: "Editor tools"
+      texto: "UPM packages published on npm to keep projects tidy and speed up production."
+      enlace: "/en/#unity-tools"
+      ver: "See the tools"
+  stack_titulo: "What I work with"
+  stack:
+    - grupo: "Engine and platforms"
+      items: ["Unity 6", "URP", "OpenXR", "Meta Quest"]
+    - grupo: "VFX and shaders"
+      items: ["VFX Graph", "Shader Graph", "HLSL", "Particle systems", "VAT"]
+    - grupo: "Tooling"
+      items: ["C#", "UPM and npm", "GitHub Actions", "Substance Painter"]
+  contacto_titulo: "Contact"
+  contacto_texto: "Working on a project, or have a question about one of the tools? Get in touch."

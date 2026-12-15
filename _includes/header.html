@@ -1,46 +1,22 @@
-<header class="site-header" role="banner">
-
-  <div class="wrapper">
-    {%- assign default_paths = site.pages | map: "path" -%}
-    {%- assign page_paths = site.header_pages | default: default_paths -%}
-    {%- if page.lang == "en" -%}
-      {%- assign page_paths = site.header_pages_en -%}
-      {%- assign inicio = "/en/" -%}
-    {%- else -%}
-      {%- assign inicio = "/" -%}
-    {%- endif -%}
-    <a class="site-title" rel="author" href="{{ inicio | relative_url }}">{{ site.title | escape }}</a>
-    {%- if page.lang == "en" -%}
-      {%- if page.url == "/en/about/" -%}{%- assign otro = "/sobre-mi/" -%}{%- else -%}{%- assign otro = "/" -%}{%- endif -%}
-      <a class="cambiar-idioma" href="{{ otro | relative_url }}" hreflang="es" lang="es" title="Ver en español">ES</a>
-    {%- else -%}
-      {%- if page.url == "/sobre-mi/" -%}{%- assign otro = "/en/about/" -%}{%- else -%}{%- assign otro = "/en/" -%}{%- endif -%}
-      <a class="cambiar-idioma" href="{{ otro | relative_url }}" hreflang="en" lang="en" title="View in English">EN</a>
-    {%- endif -%}
-    <button type="button" class="cambiar-tema" aria-label="{% if page.lang == "en" %}Switch between light and dark theme{% else %}Cambiar entre tema claro y oscuro{% endif %}" title="{% if page.lang == "en" %}Light / dark theme{% else %}Tema claro / oscuro{% endif %}">
-      <span class="icono-sol" aria-hidden="true">☀</span><span class="icono-luna" aria-hidden="true">☾</span>
-    </button>
-
-    {%- if page_paths -%}
-      <nav class="site-nav">
-        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
-        <label for="nav-trigger">
-          <span class="menu-icon">
-            <svg viewBox="0 0 18 15" width="18px" height="15px">
-              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
-            </svg>
-          </span>
-        </label>
-
-        <div class="trigger">
-          {%- for path in page_paths -%}
-            {%- assign my_page = site.pages | where: "path", path | first -%}
-            {%- if my_page.title -%}
-            <a class="page-link" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-      </nav>
-    {%- endif -%}
+<a class="saltar" href="#contenido">{{ t.saltar }}</a>
+<header class="cabecera">
+  <div class="wrapper cabecera-fila">
+    <a class="marca" href="{{ t.inicio | relative_url }}" rel="author">
+      <span class="marca-nombre">{{ site.autor.nombre }}</span>
+      <span class="marca-rol">{{ t.rol }}</span>
+    </a>
+    <nav class="nav" aria-label="{{ t.nav_aria }}">
+      <a class="nav-enlace{% if page.layout == 'portada' or page.layout == 'proyecto' %} activo{% endif %}" href="{{ t.inicio | relative_url }}"{% if page.url == t.inicio %} aria-current="page"{% endif %}>{{ t.nav_portfolio }}</a>
+      <a class="nav-enlace{% if page.layout == 'perfil' %} activo{% endif %}" href="{{ t.sobre | relative_url }}"{% if page.url == t.sobre %} aria-current="page"{% endif %}>{{ t.nav_sobre }}</a>
+      {%- if site.autor.github %}
+      <a class="nav-icono" href="https://github.com/{{ site.autor.github }}" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      </a>
+      {%- endif %}
+      <a class="nav-boton" href="{{ page.alterno | default: t.otro_inicio | relative_url }}" hreflang="{{ t.otro_codigo }}" lang="{{ t.otro_codigo }}" title="{{ t.otro_titulo }}">{{ t.otro_etiqueta }}</a>
+      <button type="button" class="nav-boton cambiar-tema" aria-label="{{ t.tema_aria }}" title="{{ t.tema_titulo }}">
+        <span class="icono-sol" aria-hidden="true">☀</span><span class="icono-luna" aria-hidden="true">☾</span>
+      </button>
+    </nav>
   </div>
 </header>

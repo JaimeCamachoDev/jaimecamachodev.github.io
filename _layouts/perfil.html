@@ -1,0 +1,70 @@
+---
+layout: default
+---
+{%- assign idioma = page.lang | default: "es" -%}
+{%- assign t = site.data.textos[idioma] -%}
+{%- assign p = site.data.perfil[idioma] -%}
+<article class="wrapper perfil">
+  <header class="perfil-cabecera">
+    {%- if site.autor.avatar %}
+    <img class="perfil-foto" src="{{ site.autor.avatar }}" alt="{{ site.autor.nombre }}" width="128" height="128">
+    {%- endif %}
+    <div>
+      <h1>{{ site.autor.nombre }}</h1>
+      <p class="perfil-rol">{{ p.rol }}</p>
+      <p class="perfil-dato">{{ p.lugar }}{% if site.autor.empresa %} · {{ site.autor.empresa }}{% endif %}</p>
+    </div>
+  </header>
+
+  <div class="prosa perfil-bio">
+    {{ content }}
+  </div>
+
+  <section class="perfil-seccion">
+    <h2>{{ p.areas_titulo }}</h2>
+    <div class="areas">
+      {%- for area in p.areas %}
+      <a class="area" href="{{ area.enlace | relative_url }}">
+        <strong>{{ area.titulo }}</strong>
+        <span>{{ area.texto }}</span>
+        <em>{{ area.ver }} →</em>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="perfil-seccion">
+    <h2>{{ p.stack_titulo }}</h2>
+    <dl class="stack">
+      {%- for grupo in p.stack %}
+      <dt>{{ grupo.grupo }}</dt>
+      <dd>
+        <ul class="etiquetas">
+          {%- for item in grupo.items %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+      </dd>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  <section class="perfil-seccion contacto" id="contacto">
+    <h2>{{ p.contacto_titulo }}</h2>
+    <p>{{ p.contacto_texto }}</p>
+    <div class="acciones">
+      {%- if site.autor.email %}
+      <a class="boton primario" href="mailto:{{ site.autor.email }}">{{ site.autor.email }}</a>
+      {%- endif %}
+      {%- if site.autor.linkedin %}
+      <a class="boton" href="{{ site.autor.linkedin }}">LinkedIn</a>
+      {%- endif %}
+      {%- if site.autor.github %}
+      <a class="boton" href="https://github.com/{{ site.autor.github }}">GitHub</a>
+      {%- endif %}
+      {%- if site.autor.npm %}
+      <a class="boton" href="https://www.npmjs.com/~{{ site.autor.npm }}">npm</a>
+      {%- endif %}
+    </div>
+  </section>
+</article>

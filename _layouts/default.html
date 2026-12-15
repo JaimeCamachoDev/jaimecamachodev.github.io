@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+{%- assign idioma = page.lang | default: "es" -%}
+{%- assign t = site.data.textos[idioma] %}
+<html lang="{{ idioma }}">
+{% include head.html %}
+<body>
+{% include header.html %}
+<main id="contenido">
+{{ content }}
+</main>
+{% include footer.html %}
+</body>
+</html>

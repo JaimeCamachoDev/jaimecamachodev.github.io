@@ -1,0 +1,119 @@
+---
+layout: "proyecto"
+title: "UnityFolders"
+description: "Custom folder structure and icons for Unity."
+permalink: "/en/projects/unityfolders/"
+lang: "en"
+alterno: "/proyectos/unityfolders/"
+github: "https://github.com/JaimeCamachoDev/UnityFolders"
+categoria: "Unity tools"
+categoria_id: "unity-tools"
+topics: ["folders", "npm-package", "unity", "unity-editor", "unity6", "upm"]
+image: "/assets/previews/unityfolders.jpg"
+tono: 32
+licencia: "MIT"
+actualizado: "2026-11-08"
+paquete: {"nombre": "com.jaimecamachodev.unityfolders", "version": "2.2.0"}
+siguiente: {"titulo": "UnityMultiTool", "url": "/en/projects/unitymultitool/"}
+---
+{% raw %}
+<p dir="auto">
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/49dd560e-5dc5-45c8-8b8b-68f27da00cd8"><img loading="lazy" src="https://github.com/user-attachments/assets/49dd560e-5dc5-45c8-8b8b-68f27da00cd8" alt="image"></a></p>
+
+
+<h1 id="-proyecto-unity---estructura-de-carpetas">🎮 Proyecto Unity - Estructura de Carpetas</h1>
+<p dir="auto">Esta es la estructura oficial del proyecto, diseñada para maximizar claridad, escalabilidad y eficiencia.</p>
+<hr>
+<h2 id="-instalación-vzfolders-vía-package-manager">📦 Instalación (VzFolders vía Package Manager)</h2>
+<p dir="auto">Esta tool (<code>VzFolders</code>) se distribuye como paquete de Unity Package Manager con el id <code>com.jaimecamachodev.unityfolders</code>, publicado en npm.</p>
+<p dir="auto">Para instalarla en <strong>otro proyecto de Unity</strong>, añade un scoped registry a tu <code>Packages/manifest.json</code>:</p>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto"><pre>{
+  <span class="pl-ent">"scopedRegistries"</span>: [
+    {
+      <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>JaimeCamachoDevs<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"url"</span>: <span class="pl-s"><span class="pl-pds">"</span>https://registry.npmjs.org<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"scopes"</span>: [
+        <span class="pl-s"><span class="pl-pds">"</span>com.jaimecamachodev<span class="pl-pds">"</span></span>
+      ]
+    }
+  ],
+  <span class="pl-ent">"dependencies"</span>: {
+    <span class="pl-ent">"com.jaimecamachodev.unityfolders"</span>: <span class="pl-s"><span class="pl-pds">"</span>2.1.0<span class="pl-pds">"</span></span>
+  }
+}</pre></div>
+<p dir="auto">También puedes hacerlo desde el Editor:</p>
+<ol dir="auto">
+<li><code>Edit &gt; Project Settings &gt; Package Manager</code>.</li>
+<li>En <strong>Scoped Registries</strong>, pulsa <code>+</code> y añade:
+<ul dir="auto">
+<li><strong>Name:</strong> <code>JaimeCamachoDevs</code></li>
+<li><strong>URL:</strong> <code>https://registry.npmjs.org</code></li>
+<li><strong>Scope(s):</strong> <code>com.jaimecamachodev</code></li>
+</ul>
+</li>
+<li>Abre <code>Window &gt; Package Manager</code>, cambia el desplegable a <strong>My Registries</strong> y busca <strong>VzFolders</strong> para instalarla.</li>
+</ol>
+<blockquote>
+<p dir="auto">A partir de la versión <code>2.0.0</code> el paquete distribuye la herramienta <strong>VzFolders</strong> (reescritura completa que sustituye al sistema anterior de iconos de carpetas).</p>
+</blockquote>
+<hr>
+<h2 id="-estructura-principal">📂 Estructura Principal</h2>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto"><pre class="notranslate"><code>Assets/
+│
+├── 1-Programming/           → Scripts globales, prefabs de lógica y materiales sólidos
+│   ├── Observers/
+│   ├── Prefabs/
+│   ├── Scripts/
+│   └── SolidMats/
+├── 2-Art/                   → Todo el arte (3D, VFX, SFX, UI, etc.)
+├── 3-Scenes/                → Escenas jugables (cargables)
+├── 4-Presets/               → Presets de herramientas y assets
+└── 5-Settings/              → Settings del proyecto (URP, Inputs, Tags, etc.)
+</code></pre></div>
+<hr>
+<h2 id="-detalle-del-arte-2-art">📂 Detalle del Arte (<code>2-Art</code>)</h2>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto"><pre class="notranslate"><code>2-Art/
+│
+├── 1-3D/                    → Modelos 3D organizados por tipo
+│   ├── Animals/
+│   ├── Characters/
+│   └── Environments/
+│
+├── 2-VFX/                   → Efectos visuales globales (fuego, explosiones, etc.)
+├── 3-SFX/                   → Sonidos globales
+├── 4-Directors/             → Timeline, Playables, cinemáticas
+├── 5-Skyboxes/              → Cielos y entornos espaciales
+├── 6-Videos/                → Videos y cutscenes
+├── 7-PostProcessing/        → Post-Process assets y perfiles
+└── 8-UI/                    → Interfaces gráficas, fonts, prefabs de UI
+</code></pre></div>
+<p dir="auto">Esta estructura se puede generar automáticamente con <strong>VzFolders</strong>: <code>Tools &gt; JaimeCamachoDev &gt; VzFolders &gt; Project structure &gt; Create base project structure</code> (o clic derecho en <code>Assets</code> &gt; <code>VzFolders &gt; Create base project structure</code>).</p>
+<hr>
+<h2 id="-herramientas-de-organización-de-assets-vzfolders">🧹 Herramientas de organización de assets (VzFolders)</h2>
+<p dir="auto">Además de la navegación con paletas de color, VzFolders incluye un pipeline para que las carpetas de arte no se conviertan en un caos cuando varios artistas dejan texturas, mallas y prefabs mezclados. Todo vive bajo <code>Tools &gt; JaimeCamachoDev &gt; VzFolders &gt; ...</code> y también como clic derecho en <code>Assets &gt; VzFolders &gt; ...</code>:</p>
+<ul dir="auto">
+<li><strong>Project structure &gt; Create base project structure</strong> — crea el árbol de carpetas de arriba.</li>
+<li><strong>Project structure &gt; Create asset type folders...</strong> — pide un nombre y crea, dentro de la carpeta seleccionada, las subcarpetas por tipo: <code>Animation</code>, <code>Audio</code>, <code>Material</code>, <code>Mesh</code>, <code>Prefab</code>, <code>Script</code>, <code>Shader</code>, <code>VFX</code>.</li>
+<li><strong>Organize &gt; Organize this folder</strong> — mueve, en el sitio, cada asset suelto de la carpeta seleccionada a su subcarpeta de tipo (creándolas si hace falta) y borra las subcarpetas que queden vacías.</li>
+<li><strong>Organize &gt; Organize into new subfolder...</strong> — igual que lo anterior, pero primero envuelve todo el contenido en una subcarpeta nueva con el nombre que indiques.</li>
+<li><strong>Organize &gt; Rename assets with folder prefix</strong> — renombra todos los assets de una carpeta con el prefijo del nombre de la carpeta (p. ej. <code>Rock01_Diffuse.png</code>). Los scripts (<code>.cs</code>) nunca se renombran, para no desincronizar el nombre de archivo con el de la clase.</li>
+</ul>
+<p dir="auto">La clasificación por tipo reconoce, además de las extensiones obvias (<code>.fbx</code>, <code>.mat</code>, <code>.wav</code>, <code>.prefab</code>, <code>.cs</code>, <code>.shader</code>...), los <code>.signal</code> y <code>.playable</code> de Timeline (→ <code>Animation</code>). Para <code>.asset</code> (la extensión genérica de Unity para ScriptableObjects/assets nativos) mira el tipo real del asset: una <code>Mesh</code> serializada va a <code>Mesh</code>, un <code>AnimationClip</code>/<code>AnimatorController</code> va a <code>Animation</code>; cualquier otro ScriptableObject se deja donde está en vez de arriesgarse a moverlo mal.</p>
+<ul dir="auto">
+<li><strong>Ingest pipeline &gt; Create materials (MAS / Lit)</strong> — genera materiales URP a partir de texturas con sufijos <code>_ColorAlpha</code>, <code>_Normal</code>, <code>_MetalSmooth</code>/<code>_MaskMap</code>, <code>_AO</code>/<code>_Emission</code>, y los asigna automáticamente a los modelos importados de la misma carpeta.</li>
+<li><strong>Ingest pipeline &gt; Create prefabs from Mesh folder</strong> — crea un prefab por cada malla dentro de la subcarpeta <code>Mesh</code>.</li>
+<li><strong>Ingest pipeline &gt; Full pipeline...</strong> — asistente que encadena, de forma configurable, la creación de materiales, el volcado a una subcarpeta nueva, el renombrado y la creación de prefabs en un solo paso.</li>
+</ul>
+<hr>
+<h2 id="-ventajas">🎯 Ventajas:</h2>
+<ul dir="auto">
+<li>Escalable y robusta para equipos grandes o proyectos a largo plazo.</li>
+<li>Navegación rápida y predecible.</li>
+<li>Fácil integración con sistemas de control de versiones (Git).</li>
+<li>Compatible con automatización y builds profesionales.</li>
+</ul>
+<hr>
+<blockquote>
+<p dir="auto"><strong>NOTA:</strong> Si introduces nuevas escenas o assets globales, asegúrate de seguir este esquema para mantener la consistencia.</p>
+</blockquote>
+{% endraw %}
