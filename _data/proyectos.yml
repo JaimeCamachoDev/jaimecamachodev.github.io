@@ -2,7 +2,7 @@
 
 # Proyectos destacados: salen arriba, en grande y en este orden.
 # Solo se muestran los que sean públicos.
-destacados: [Galaxy, VR_Demo, UnityFolders]
+destacados: [Galaxy, UnityFolders, DiscoverNotes]
 
 # Preview propia para un repo: imagen, GIF o vídeo (mp4/webm). Sustituye a la primera
 # imagen del README. Sirve para los repos que no tienen ninguna imagen en su README.

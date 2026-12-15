@@ -4,11 +4,6 @@
     "origen": "https://github.com/user-attachments/assets/c4be976a-a943-4879-bbd9-dccc1f5ae655",
     "video": null
   },
-  "demo-sample": {
-    "img": "/assets/previews/demo-sample.jpg",
-    "origen": "https://github.com/JaimeCamachoDev/Demo-Sample/raw/main/.github/preview.gif#2026-11-08T12:45:03Z",
-    "video": "/assets/previews/demo-sample.mp4"
-  },
   "discovernotes": {
     "img": "/assets/previews/discovernotes.jpg",
     "origen": "https://raw.githubusercontent.com/JaimeCamachoDev/DiscoverNotes/main/.github/preview.png#2026-11-08T12:46:42Z",
@@ -68,10 +63,5 @@
     "img": "/assets/previews/unitypreset.jpg",
     "origen": "https://github.com/user-attachments/assets/e3a901db-12f2-4c94-a371-15b7757a7203",
     "video": null
-  },
-  "vr-demo": {
-    "img": "/assets/previews/vr-demo.jpg",
-    "origen": "https://github.com/JaimeCamachoDev/VR_Demo/raw/main/.github/preview.gif#2026-11-08T12:45:57Z",
-    "video": "/assets/previews/vr-demo.mp4"
   }
 }
