@@ -319,7 +319,7 @@ def collect():
 
 TEXTOS = {
     "es": {"portada": "index.html", "permalink": "/", "otro": "en", "base": "/proyectos/", "carpeta": "proyectos",
-           "descripcion": "Portfolio de Jaime Camacho, Technical Artist: efectos visuales, shaders y herramientas de editor para Unity, en tiempo real y VR.",
+           "descripcion": "Portfolio de Jaime Camacho, Technical VFX Artist: efectos visuales, shaders y herramientas de editor para Unity, en tiempo real y VR.",
            "destacados": "Destacados", "destacados_desc": "Una selección de lo más representativo.",
            "todo": "Todos los proyectos",
            "sin_preview": "Sin preview", "npm": "Paquetes npm",
@@ -330,7 +330,7 @@ TEXTOS = {
            "chips_aria": "Filtrar por tecnología", "vacio": "No hay nada que coincida con el filtro.",
            "copiar": "Copiar", "con_video": "Con vídeo"},
     "en": {"portada": "en/index.html", "permalink": "/en/", "otro": "es", "base": "/en/projects/", "carpeta": "en/projects",
-           "descripcion": "Portfolio of Jaime Camacho, Technical Artist: visual effects, shaders and editor tools for Unity, real-time and VR.",
+           "descripcion": "Portfolio of Jaime Camacho, Technical VFX Artist: visual effects, shaders and editor tools for Unity, real-time and VR.",
            "destacados": "Featured", "destacados_desc": "A selection of the most representative work.",
            "todo": "All projects",
            "sin_preview": "No preview", "npm": "npm packages",
