@@ -1,0 +1,53 @@
+---
+layout: "proyecto"
+title: "PackageCreator"
+description: "Editor wizard for creating UPM packages."
+permalink: "/en/projects/packagecreator/"
+lang: "en"
+alterno: "/proyectos/packagecreator/"
+github: "https://github.com/JaimeCamachoDev/PackageCreator"
+categoria: "Unity tools"
+categoria_id: "unity-tools"
+topics: ["npm-package", "package-manager", "unity", "unity-editor", "unity6", "upm"]
+image: "/assets/previews/packagecreator.jpg"
+tono: 108
+licencia: "MIT"
+actualizado: "2026-11-08"
+paquete: {"nombre": "com.jaimecamachodev.packagecreator", "version": "1.1.0"}
+anterior: {"titulo": "DiscoverNotes", "url": "/en/projects/discovernotes/"}
+---
+{% raw %}
+<p dir="auto">Unity project and reusable UPM package for scaffolding Unity packages and automating the release flow.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul dir="auto">
+<li>creates a package under <code>Packages/&lt;reverse-domain-name&gt;</code></li>
+<li>generates <code>Runtime</code>, <code>Editor</code>, <code>Documentation~</code> and optional <code>Samples~</code></li>
+<li>generates <code>README.md</code>, <code>CHANGELOG.md</code>, <code>LICENSE</code> and asmdefs</li>
+<li>generates reusable release scripts for <code>prepare -&gt; sign -&gt; publish</code></li>
+</ul>
+<h2 id="included-package">Included package</h2>
+<p dir="auto">This repository contains:</p>
+<ul dir="auto">
+<li><code>Packages/com.jaimecamachodev.packagecreator</code></li>
+</ul>
+<p dir="auto">After importing it in another Unity project, open:</p>
+<ul dir="auto">
+<li><code>Tools &gt; JaimeCamachoDev &gt; Package Creator</code></li>
+</ul>
+<h2 id="generated-release-scripts">Generated release scripts</h2>
+<p dir="auto">The tool can generate these project-level files:</p>
+<ul dir="auto">
+<li><code>scripts/Prepare-UpmRelease.ps1</code></li>
+<li><code>scripts/Sign-UpmPackage.ps1</code></li>
+<li><code>scripts/Publish-UpmPackage.ps1</code></li>
+<li><code>scripts/Publish-SignedTarball.ps1</code></li>
+<li><code>scripts/Release-UpmPackage.ps1</code></li>
+<li><code>scripts/Test-UpmPackage.ps1</code></li>
+<li><code>Release-UpmPackage.bat</code></li>
+<li><code>Release-UpmPackage-ManualSign.bat</code></li>
+<li><code>Publish-SignedTarball.bat</code></li>
+</ul>
+<p dir="auto">Typical usage:</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto"><pre>.<span class="pl-k">/</span><span class="pl-c1">Release-UpmPackage-ManualSign.bat</span> <span class="pl-k">-</span>Version <span class="pl-c1">1.2</span>.<span class="pl-c1">0</span></pre></div>
+<p dir="auto">That flow prepares metadata, waits for the signed <code>.tgz</code> export if needed, and then publishes it to npm.</p>
+{% endraw %}

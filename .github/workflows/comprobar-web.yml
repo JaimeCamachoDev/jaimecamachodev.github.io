@@ -1,0 +1,26 @@
+name: Comprobar la web
+
+# Compila el sitio con el mismo Jekyll que usa GitHub Pages, para ver antes de fusionar
+# si una rama rompe la web. No publica nada.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Páginas que deben existir
+        run: |
+          for f in index.html en/index.html sobre-mi/index.html en/about/index.html assets/css/sitio.css; do
+            test -s "_site/$f" || { echo "Falta $f"; exit 1; }
+          done
+          test "$(ls _site/proyectos | wc -l)" -gt 0 || { echo "No hay páginas de proyecto"; exit 1; }
