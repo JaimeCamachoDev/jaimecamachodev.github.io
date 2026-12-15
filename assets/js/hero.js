@@ -1,4 +1,5 @@
 // Fondo de la portada: un shader de fragmentos (ruido deformado + partículas) en WebGL.
+// El humo reacciona al puntero: su rastro reciente empuja, arrastra y arremolina el ruido.
 // Si no hay WebGL se queda el degradado CSS de .hero::before. Sin dependencias.
 (function () {
   "use strict";
@@ -13,6 +14,7 @@
   var FRAG = [
     "precision mediump float;",
     "uniform vec2 u_res; uniform float u_t; uniform vec3 u_fondo; uniform vec3 u_a; uniform vec3 u_b; uniform float u_fuerza;",
+    "uniform vec3 u_p[6]; uniform vec2 u_v[6];",
     "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
     "float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);",
     "  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }",
@@ -21,13 +23,26 @@
     "  vec2 uv = gl_FragCoord.xy / u_res;",
     "  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;",
     "  float t = u_t * 0.035;",
+    // Rastro del puntero: cada punto (posición + fuerza) desplaza el dominio del ruido.
+    // Muestrear «desde atrás» hace que el humo parezca empujado hacia fuera y arrastrado.
+    "  vec2 d = vec2(0.0); float calor = 0.0;",
+    "  for (int i = 0; i < 6; i++){",
+    "    vec2 r = p - u_p[i].xy;",
+    "    float w = u_p[i].z * exp(-dot(r, r) * 11.0);",
+    "    d += w * (u_v[i] * 0.55 + r * 1.1 + vec2(-r.y, r.x) * 1.6);",
+    "    calor += w;",
+    "  }",
+    "  calor = min(calor, 1.0);",
+    "  p -= d * 0.42;",
     // Deformación de dominio: el ruido se desplaza con otro ruido
     "  vec2 q = vec2(fbm(p * 1.5 + t), fbm(p * 1.5 - t + 4.2));",
     "  float n = fbm(p * 1.9 + 2.4 * q + vec2(t * 0.6, -t * 0.4));",
-    "  float nube = smoothstep(0.38, 0.92, n);",
+    "  float nube = smoothstep(0.38 - 0.14 * calor, 0.92, n);",
     "  vec3 tinta = mix(u_a, u_b, clamp(q.x * 1.5 - 0.15, 0.0, 1.0));",
     // El texto va a la izquierda: ahí el fondo se apaga
     "  float zona = smoothstep(0.05, 0.8, uv.x) * (0.45 + 0.55 * uv.y);",
+    // Cerca del puntero el humo asoma un poco, también sobre la zona del texto
+    "  zona = min(1.0, zona + calor * 0.22);",
     "  vec3 c = mix(u_fondo, tinta, nube * zona * u_fuerza);",
     // Partículas que parpadean
     "  vec2 g = gl_FragCoord.xy / (u_res.y / 70.0);",
@@ -57,7 +72,7 @@
   gl.enableVertexAttribArray(pos);
   gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
   var u = {};
-  ["u_res", "u_t", "u_fondo", "u_a", "u_b", "u_fuerza"].forEach(function (n) { u[n] = gl.getUniformLocation(prog, n); });
+  ["u_res", "u_t", "u_fondo", "u_a", "u_b", "u_fuerza", "u_p[0]", "u_v[0]"].forEach(function (n) { u[n] = gl.getUniformLocation(prog, n); });
 
   // Colores del tema: se leen de las variables CSS
   function color(nombre) {
@@ -86,14 +101,60 @@
 
   var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var visible = true, ultimo = 0, pendiente = 0;
+
+  // Rastro del puntero: 6 puntos en el mismo espacio que «p» del shader (alto = 1, centro = 0).
+  // Cada uno guarda posición, fuerza (se apaga sola) y la velocidad que llevaba el puntero.
+  var N = 6, VIDA = 1.1;
+  var puntos = new Float32Array(N * 3), vels = new Float32Array(N * 2);
+  var cabeza = 0, activo = false, previo = null;
+  function alMover(e) {
+    var caja = lienzo.getBoundingClientRect();
+    if (!caja.width || !caja.height) return;
+    var x = ((e.clientX - caja.left) / caja.width - 0.5) * (caja.width / caja.height);
+    var y = 0.5 - (e.clientY - caja.top) / caja.height;
+    var ahora = e.timeStamp || performance.now();
+    if (!previo || ahora - previo.t > 250) { previo = { x: x, y: y, t: ahora }; return; }   // primer contacto: solo se anota
+    var dt = Math.max(8, ahora - previo.t) / 1000;
+    var vx = (x - previo.x) / dt, vy = (y - previo.y) / dt;
+    var rapidez = Math.sqrt(vx * vx + vy * vy);
+    if (rapidez > 4) { vx *= 4 / rapidez; vy *= 4 / rapidez; rapidez = 4; }
+    previo = { x: x, y: y, t: ahora };
+    // Punto nuevo cuando el puntero se ha alejado del último; si no, se refresca ese
+    var cx = puntos[cabeza * 3], cy = puntos[cabeza * 3 + 1];
+    var lejos = (x - cx) * (x - cx) + (y - cy) * (y - cy) > 0.012;
+    if (lejos || puntos[cabeza * 3 + 2] < 0.05) cabeza = (cabeza + 1) % N;
+    var fuerza = Math.min(1, 0.3 + rapidez * 0.35);
+    puntos[cabeza * 3] = x; puntos[cabeza * 3 + 1] = y;
+    puntos[cabeza * 3 + 2] = Math.max(puntos[cabeza * 3 + 2], fuerza);
+    vels[cabeza * 2] = vx * 0.25; vels[cabeza * 2 + 1] = vy * 0.25;
+    activo = true;
+    arrancar();
+  }
+  function avanzarRastro(dt) {
+    var queda = false, k = Math.exp(-dt / VIDA);
+    for (var i = 0; i < N; i++) {
+      // El punto sigue un poco con su inercia mientras se apaga
+      puntos[i * 3] += vels[i * 2] * dt * 0.35; puntos[i * 3 + 1] += vels[i * 2 + 1] * dt * 0.35;
+      puntos[i * 3 + 2] *= k;
+      if (puntos[i * 3 + 2] > 0.004) queda = true; else puntos[i * 3 + 2] = 0;
+    }
+    activo = queda;
+  }
+
   function pintar(ms) {
     gl.uniform1f(u.u_t, ms / 1000 + 40);
+    gl.uniform3fv(u["u_p[0]"], puntos);
+    gl.uniform2fv(u["u_v[0]"], vels);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function cuadro(ms) {
     pendiente = 0;
     if (!visible || document.hidden) return;
-    if (ms - ultimo > 32) { ultimo = ms; pintar(ms); }   // ~30 fps
+    // ~30 fps en reposo; con el rastro activo, a la frecuencia de la pantalla
+    if (activo || ms - ultimo > 32) {
+      if (activo) avanzarRastro(Math.min(0.1, (ms - ultimo) / 1000));
+      ultimo = ms; pintar(ms);
+    }
     pendiente = requestAnimationFrame(cuadro);
   }
   function arrancar() {
@@ -104,6 +165,12 @@
   tema(); medir(); pintar(0);
   lienzo.classList.add("listo");
   arrancar();
+
+  // Con «reducir movimiento» el fondo queda fijo y no reacciona
+  if (!quieto && window.PointerEvent) {
+    lienzo.parentNode.addEventListener("pointermove", alMover, { passive: true });
+    lienzo.parentNode.addEventListener("pointerleave", function () { previo = null; }, { passive: true });
+  }
 
   window.addEventListener("resize", function () { medir(); if (quieto) pintar(0); });
   document.addEventListener("tema", function () { tema(); if (quieto) pintar(0); });
