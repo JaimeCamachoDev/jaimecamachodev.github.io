@@ -1,28 +1,13 @@
 {
-  "database": {
-    "img": "/assets/previews/database.jpg",
-    "origen": "https://github.com/user-attachments/assets/c4be976a-a943-4879-bbd9-dccc1f5ae655",
-    "video": null
-  },
   "discovernotes": {
     "img": "/assets/previews/discovernotes.jpg",
     "origen": "https://raw.githubusercontent.com/JaimeCamachoDev/DiscoverNotes/main/.github/preview.png#2026-11-08T12:46:42Z",
-    "video": null
-  },
-  "fur-hair": {
-    "img": "/assets/previews/fur-hair.jpg",
-    "origen": "https://github.com/user-attachments/assets/844f0b7f-0c85-4f01-9426-a49e22f9cc4e",
     "video": null
   },
   "galaxy": {
     "img": "/assets/previews/galaxy.jpg",
     "origen": "https://github.com/user-attachments/assets/b366afb8-62f1-4ce8-972e-5fbc75488045",
     "video": "/assets/previews/galaxy.mp4"
-  },
-  "observableuniverse": {
-    "img": "/assets/previews/observableuniverse.jpg",
-    "origen": "https://github.com/user-attachments/assets/1656d7ac-46c5-4889-94d4-b11b7b57bc99",
-    "video": "/assets/previews/observableuniverse.mp4"
   },
   "packagecreator": {
     "img": "/assets/previews/packagecreator.jpg",
@@ -39,29 +24,9 @@
     "origen": "https://github.com/user-attachments/assets/ba0d1b29-889a-4104-9151-0da1214771d2",
     "video": "/assets/previews/speedlines.mp4"
   },
-  "substance-export": {
-    "img": "/assets/previews/substance-export.jpg",
-    "origen": "https://github.com/user-attachments/assets/d72543f5-ce86-418b-8659-7b0f2b784b14",
-    "video": null
-  },
   "tool-appscript-ovrmetrics": {
     "img": "/assets/previews/tool-appscript-ovrmetrics.jpg",
     "origen": "https://github.com/user-attachments/assets/609fd8b8-58a6-4535-8905-492fdabf8666",
-    "video": null
-  },
-  "unityfolders": {
-    "img": "/assets/previews/unityfolders.jpg",
-    "origen": "https://github.com/user-attachments/assets/95f4cd3a-c3be-4896-9a63-026bd422bce4",
-    "video": null
-  },
-  "unitymultitool": {
-    "img": "/assets/previews/unitymultitool.jpg",
-    "origen": "https://raw.githubusercontent.com/JaimeCamachoDev/UnityMultiTool/main/.github/preview.png#2026-11-08T21:03:45Z",
-    "video": null
-  },
-  "unitypreset": {
-    "img": "/assets/previews/unitypreset.jpg",
-    "origen": "https://github.com/user-attachments/assets/e3a901db-12f2-4c94-a371-15b7757a7203",
     "video": null
   }
 }
