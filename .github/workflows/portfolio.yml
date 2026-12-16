@@ -8,6 +8,7 @@ on:
       - "_data/proyectos.yml"
       - "_data/descripciones_en.yml"
       - "_data/descripciones_es.yml"
+      - "_data/sin_repo.json"
       - "scripts/generar_portfolio.py"
       - ".github/workflows/portfolio.yml"
   schedule:
