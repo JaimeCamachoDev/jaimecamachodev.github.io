@@ -1,39 +1,40 @@
 # jaimecamachodev.github.io
 
-Web personal y portfolio: https://jaimecamachodev.github.io
+Personal website and portfolio: https://jaimecamachodev.github.io
 
-## Cómo funciona
+## How it works
 
-`scripts/generar_portfolio.py` lee los repos de `_data/categorias.yml` (solo salen los públicos) y los paquetes `com.jaimecamachodev.*` de npm, y **genera**:
+`scripts/generar_portfolio.py` reads the repos listed in `_data/categorias.yml` (only the public ones are shown) and the `com.jaimecamachodev.*` packages on npm, and **generates**:
 
-- `index.html` y `en/index.html`: la portada, con destacados, buscador, filtros y la tabla de paquetes.
-- `proyectos/<repo>.html` y `en/projects/<repo>.html`: una página por repo con su descripción, enlaces y el README.
-- `assets/previews/`: miniaturas ligeras de cada proyecto (un JPG y, si la imagen del README es un GIF o un vídeo, un MP4 corto que se reproduce al pasar el ratón). Se hacen con `ffmpeg` a partir de la primera imagen del README.
+- `index.html` and `en/index.html`: the home page, with featured projects, search, filters and the package table.
+- `proyectos/<repo>.html` and `en/projects/<repo>.html`: one page per repo with its description, links and README.
+- `assets/previews/`: lightweight thumbnails for each project (a JPG and, when the README image is a GIF or a video, a short MP4 that plays on hover). They are made with `ffmpeg` from the first image in the README.
 
-No edites esos ficheros a mano: se sobrescriben. El workflow **Actualizar portfolio** los regenera cada día, al cambiar los datos de `_data/` y a mano desde Actions → *Run workflow*.
+Do not edit those files by hand: they are overwritten. The **Actualizar portfolio** workflow regenerates them every day, when the data in `_data/` changes, and manually from Actions → *Run workflow*.
 
-## Qué tocar para cambiar cada cosa
+## What to change for each thing
 
-| Quiero… | Fichero |
+| I want to… | File |
 | --- | --- |
-| Añadir un repo o moverlo de categoría | `_data/categorias.yml` |
-| Elegir los destacados de la portada | `_data/proyectos.yml` → `destacados` |
-| Poner una preview a un repo sin imágenes en el README | `_data/proyectos.yml` → `previews` |
-| Descripción en inglés de un repo o paquete | `_data/descripciones_en.yml` |
-| Textos de la portada, botones y rótulos (ES/EN) | `_data/textos.yml` |
-| Datos de contacto (correo, LinkedIn, GitHub, npm) | `_config.yml` → `autor` |
-| Página «Sobre mí»: áreas y herramientas | `_data/perfil.yml` |
-| Página «Sobre mí»: texto de presentación | `_pages/about.md` y `_pages/about-en.md` |
-| Diseño | `assets/css/sitio.css`, `_layouts/`, `_includes/` |
+| Add a repo or move it to another category | `_data/categorias.yml` |
+| Choose the featured projects on the home page | `_data/proyectos.yml` → `destacados` |
+| Give a preview to a repo with no images in its README | `_data/proyectos.yml` → `previews` |
+| Spanish description of a repo | `_data/descripciones_es.yml` |
+| English description of an npm package, or an override for a repo | `_data/descripciones_en.yml` |
+| Home page copy, buttons and labels (ES/EN) | `_data/textos.yml` |
+| Contact details (email, LinkedIn, GitHub, npm) | `_config.yml` → `autor` |
+| “About” page: areas and tools | `_data/perfil.yml` |
+| “About” page: introduction | `_pages/about.md` and `_pages/about-en.md` |
+| Design | `assets/css/sitio.css`, `_layouts/`, `_includes/` |
 
-La descripción y los temas de cada proyecto salen de la descripción y los *topics* del repo en GitHub.
+Each project's English description and its topics come from the repo's description and *topics* on GitHub. READMEs are shown as they are; when a README is not in the language of the page, the page says so.
 
-## Generar en local
+## Generating locally
 
 ```
 GITHUB_TOKEN=$(gh auth token) python3 scripts/generar_portfolio.py
 ```
 
-Sin `ffmpeg` instalado el script funciona igual, pero las tarjetas enlazan las imágenes originales de los README en vez de las miniaturas.
+Without `ffmpeg` installed the script still works, but the cards link to the original README images instead of the thumbnails.
 
-El workflow **Comprobar la web** compila cada pull request con el mismo Jekyll que usa GitHub Pages.
+The **Comprobar la web** workflow builds every pull request with the same Jekyll that GitHub Pages uses.

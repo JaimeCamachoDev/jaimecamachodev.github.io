@@ -7,6 +7,7 @@ on:
       - "_data/categorias.yml"
       - "_data/proyectos.yml"
       - "_data/descripciones_en.yml"
+      - "_data/descripciones_es.yml"
       - "scripts/generar_portfolio.py"
       - ".github/workflows/portfolio.yml"
   schedule:

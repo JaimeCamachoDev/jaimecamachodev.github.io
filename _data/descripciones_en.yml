@@ -1,5 +1,5 @@
 # English descriptions for the /en/ portfolio. Key: repo name or npm package.
-# A repo or package without an entry here keeps its GitHub/npm description (in Spanish).
+# A repo without an entry here keeps its GitHub description; an npm package keeps its npm description (in Spanish).
 unity-ref-check: "GitHub Action that checks Unity projects without opening Unity: .meta files, duplicate GUIDs, broken references and leaked keys."
 jaimecamachodev.github.io: "Personal website and portfolio (Jekyll + GitHub Pages)."
 Unity_Resources: "Curated collection of links, assets, scripts, shaders and tools for Unity."

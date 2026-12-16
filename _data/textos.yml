@@ -33,7 +33,7 @@ es:
   instalar_desc: "En <code>Packages/manifest.json</code>:"
   copiar: "Copiar"
   copiado: "Copiado"
-  readme_aviso: ""
+  readme_aviso: "La documentación de abajo viene del README del repositorio, que está en inglés."
   anterior: "Anterior"
   siguiente: "Siguiente"
   todos: "Todos los proyectos"
