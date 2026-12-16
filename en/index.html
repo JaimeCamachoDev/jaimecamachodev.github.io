@@ -6,13 +6,13 @@ permalink: "/en/"
 lang: "en"
 alterno: "/"
 n_proyectos: 2
-n_paquetes: 2
+n_paquetes: 0
 ---
 
 <div class="portfolio" id="proyectos">
 <div class="filtro">
 <input type="search" id="filtro-texto" placeholder="Search effects, shaders, tools…" aria-label="Search the portfolio" autocomplete="off">
-<div class="filtro-chips" role="group" aria-label="Filter by technology"><button type="button" class="filtro-chip" data-tag="shader-graph" aria-pressed="false">Shader Graph</button><button type="button" class="filtro-chip" data-tag="hlsl" aria-pressed="false">HLSL</button><button type="button" class="filtro-chip" data-tag="vr" aria-pressed="false">VR</button><button type="button" class="filtro-chip" data-tag="npm-package" aria-pressed="false">npm package</button></div>
+<div class="filtro-chips" role="group" aria-label="Filter by technology"><button type="button" class="filtro-chip" data-tag="shader-graph" aria-pressed="false">Shader Graph</button><button type="button" class="filtro-chip" data-tag="hlsl" aria-pressed="false">HLSL</button><button type="button" class="filtro-chip" data-tag="vr" aria-pressed="false">VR</button></div>
 </div>
 <p id="filtro-vacio" class="cat-desc" hidden>Nothing matches the filter.</p>
 <section class="categoria destacados">
@@ -35,22 +35,5 @@ n_paquetes: 2
 <div class="rejilla">
 <a class="tarjeta" href="/en/projects/unity-ref-check/" data-tags="ci github-actions guid meta-files static-analysis unity unity6" data-texto="unity-ref-check GitHub Action that checks Unity projects without opening Unity: .meta files, duplicate GUIDs, broken references and leaked keys. ci github-actions guid meta-files static-analysis unity unity6"><div class="tarjeta-media"><div class="sin-preview" style="--tono:262"><span>unity-ref-check</span></div></div><div class="tarjeta-texto"><strong>unity-ref-check</strong><span>GitHub Action that checks Unity projects without opening Unity: .meta files, duplicate GUIDs, broken references and leaked keys.</span></div></a>
 </div>
-</section>
-<section class="categoria" id="npm">
-<h2>npm packages <span class="cuenta">2</span></h2>
-<p class="cat-desc">Editor tools installed from Unity's Package Manager.</p>
-<details class="instalar"><summary>How to install them</summary><p>Add this registry to <code>Packages/manifest.json</code> and look for the package under <em>My Registries</em>:</p><div class="codigo"><button type="button" class="copiar">Copy</button><pre><code>{
-  &quot;scopedRegistries&quot;: [
-    {
-      &quot;name&quot;: &quot;JaimeCamachoDev&quot;,
-      &quot;url&quot;: &quot;https://registry.npmjs.org&quot;,
-      &quot;scopes&quot;: [&quot;com.jaimecamachodev&quot;]
-    }
-  ]
-}</code></pre></div></details>
-<div class="tabla"><table class="paquetes"><thead><tr><th>Package</th><th>Version</th><th>Description</th></tr></thead><tbody>
-<tr data-tags="npm-package unity-editor" data-texto="com.jaimecamachodev.discovernotes Visual documentation notes for scenes, GameObjects and production workflows in Unity."><td><a href="https://www.npmjs.com/package/com.jaimecamachodev.discovernotes">com.jaimecamachodev.discovernotes</a></td><td><a href="https://www.npmjs.com/package/com.jaimecamachodev.discovernotes">1.4.0</a></td><td>Visual documentation notes for scenes, GameObjects and production workflows in Unity.</td></tr>
-<tr data-tags="npm-package unity-editor" data-texto="com.jaimecamachodev.packagecreator Generates the structure of a UPM package (package.json, asmdefs, documentation) and the release and signing scripts."><td><a href="https://www.npmjs.com/package/com.jaimecamachodev.packagecreator">com.jaimecamachodev.packagecreator</a></td><td><a href="https://www.npmjs.com/package/com.jaimecamachodev.packagecreator">1.1.0</a></td><td>Generates the structure of a UPM package (package.json, asmdefs, documentation) and the release and signing scripts.</td></tr>
-</tbody></table></div>
 </section>
 </div>
