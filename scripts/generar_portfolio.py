@@ -109,13 +109,15 @@ def idioma_readme(cuerpo):
 
 
 def load_ajustes():
-    """_data/proyectos.yml: «destacados: [..]» y, bajo «previews:», líneas «  Repo: "url"»."""
+    """_data/proyectos.yml: «destacados: [..]», «paquetes_ocultos: [..]» y, bajo «previews:», líneas «  Repo: "url"»."""
     text = re.sub(r"(?m)^\s*#.*$", "", leer("_data/proyectos.yml"))
     d = re.search(r"(?m)^destacados:\s*\[(.*?)\]", text, re.S)
+    o = re.search(r"(?m)^paquetes_ocultos:\s*\[(.*?)\]", text, re.S)
     p = re.search(r"(?ms)^previews:[ \t]*\n(.*?)(?=^\S|\Z)", text)
     previews = {m.group(1): m.group(2)
                 for m in re.finditer(r'(?m)^\s+([\w.\-]+):\s*"([^"]+)"\s*$', p.group(1) if p else "")}
     return {"destacados": [x.strip() for x in d.group(1).split(",") if x.strip()] if d else [],
+            "paquetes_ocultos": {x.strip() for x in o.group(1).split(",") if x.strip()} if o else set(),
             "previews": previews}
 
 
@@ -294,7 +296,7 @@ def npm_packages():
 def collect():
     """Repos públicos por categoría (con README y miniatura) y paquetes npm."""
     ajustes = load_ajustes()
-    pkgs = npm_packages()
+    pkgs = [p for p in npm_packages() if p["name"] not in ajustes["paquetes_ocultos"]]
     por_repo = {}
     for p in pkgs:
         m = re.search(rf"github\.com/{USER}/([\w.\-]+?)(?:\.git)?/?$", (p.get("links") or {}).get("repository") or "", re.I)

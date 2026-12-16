@@ -4,6 +4,10 @@
 # Solo se muestran los que sean públicos.
 destacados: [Galaxy, Tool_AppScript_OVRMetrics, DiscoverNotes]
 
+# Paquetes de npm que no salen en la tabla de la portada ni cuentan en la cifra,
+# aunque sigan publicados en npm.
+paquetes_ocultos: [com.jaimecamachodev.vat, com.jaimecamachodev.unityfolders, com.jaimecamachodev.unitypreset, com.jaimecamachodev.unitymultitool]
+
 # Preview propia para un repo: imagen, GIF o vídeo (mp4/webm). Sustituye a la primera
 # imagen del README. Sirve para los repos que no tienen ninguna imagen en su README.
 # Una línea por repo, con la URL entre comillas:
