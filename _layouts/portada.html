@@ -15,7 +15,9 @@ layout: default
     </div>
     <ul class="hero-cifras">
       <li><strong>{{ page.n_proyectos }}</strong> {{ t.cifra_proyectos }}</li>
+      {%- if page.n_paquetes > 0 %}
       <li><strong>{{ page.n_paquetes }}</strong> {{ t.cifra_paquetes }}</li>
+      {%- endif %}
     </ul>
   </div>
 </section>
