@@ -5,57 +5,35 @@ description: "Portfolio de Jaime Camacho, Technical VFX Artist: efectos visuales
 permalink: "/"
 lang: "es"
 alterno: "/en/"
-n_proyectos: 10
+n_proyectos: 2
 n_paquetes: 2
 ---
 
 <div class="portfolio" id="proyectos">
 <div class="filtro">
 <input type="search" id="filtro-texto" placeholder="Buscar efectos, shaders, herramientas…" aria-label="Buscar en el portfolio" autocomplete="off">
-<div class="filtro-chips" role="group" aria-label="Filtrar por tecnología"><button type="button" class="filtro-chip" data-tag="vfx-graph" aria-pressed="false">VFX Graph</button><button type="button" class="filtro-chip" data-tag="npm-package" aria-pressed="false">Paquete npm</button></div>
+<div class="filtro-chips" role="group" aria-label="Filtrar por tecnología"><button type="button" class="filtro-chip" data-tag="shader-graph" aria-pressed="false">Shader Graph</button><button type="button" class="filtro-chip" data-tag="hlsl" aria-pressed="false">HLSL</button><button type="button" class="filtro-chip" data-tag="vr" aria-pressed="false">VR</button><button type="button" class="filtro-chip" data-tag="npm-package" aria-pressed="false">Paquete npm</button></div>
 </div>
 <p id="filtro-vacio" class="cat-desc" hidden>No hay nada que coincida con el filtro.</p>
 <section class="categoria destacados">
 <h2>Destacados</h2>
 <p class="cat-desc">Una selección de lo más representativo.</p>
 <div class="rejilla rejilla-grande">
-<a class="tarjeta tarjeta-grande" href="/proyectos/galaxy/" data-tags="galaxy space unity unity6 urp vfx vfx-graph" data-texto="Galaxy Galaxia con VFX Graph en Unity 6 URP. galaxy space unity unity6 urp vfx vfx-graph" data-video="/assets/previews/galaxy.mp4"><div class="tarjeta-media"><img src="/assets/previews/galaxy.jpg" alt="" loading="lazy" decoding="async"><span class="tarjeta-play" title="Con vídeo" aria-hidden="true"></span></div><div class="tarjeta-texto"><strong>Galaxy</strong><span>Galaxia con VFX Graph en Unity 6 URP.</span><ul class="tarjeta-tags"><li>VFX Graph</li></ul></div></a>
-<a class="tarjeta tarjeta-grande" href="/proyectos/tool-appscript-ovrmetrics/" data-tags="google-apps-script meta-quest ovr-metrics performance" data-texto="Tool_AppScript_OVRMetrics Apps Script para trabajar con los datos de OVR Metrics (Meta Quest). google-apps-script meta-quest ovr-metrics performance"><div class="tarjeta-media"><img src="/assets/previews/tool-appscript-ovrmetrics.jpg" alt="" loading="lazy" decoding="async"></div><div class="tarjeta-texto"><strong>Tool_AppScript_OVRMetrics</strong><span>Apps Script para trabajar con los datos de OVR Metrics (Meta Quest).</span></div></a>
-<a class="tarjeta tarjeta-grande" href="/proyectos/discovernotes/" data-tags="documentation npm-package unity unity-editor unity6 upm" data-texto="DiscoverNotes Notas de documentación visual dentro de las escenas de Unity. documentation npm-package unity unity-editor unity6 upm"><div class="tarjeta-media"><img src="/assets/previews/discovernotes.jpg" alt="" loading="lazy" decoding="async"></div><div class="tarjeta-texto"><strong>DiscoverNotes</strong><span>Notas de documentación visual dentro de las escenas de Unity.</span><ul class="tarjeta-tags"><li>npm 1.4.0</li></ul></div></a>
+<a class="tarjeta tarjeta-grande" href="/proyectos/vr-demo/" data-tags="vr meta-quest openxr urp unity6 shader-graph hlsl demo" data-texto="VR_Demo Proyecto base para experiencias VR en Quest 3, con dos demos de estilo dibujo animado. vr meta-quest openxr urp unity6 shader-graph hlsl demo" data-video="/assets/casos/vr-demo.mp4"><div class="tarjeta-media"><img src="/assets/casos/vr-demo.jpg" alt="" loading="lazy" decoding="async"><span class="tarjeta-play" title="Con vídeo" aria-hidden="true"></span></div><div class="tarjeta-texto"><strong>VR_Demo</strong><span>Proyecto base para experiencias VR en Quest 3, con dos demos de estilo dibujo animado.</span><ul class="tarjeta-tags"><li>Shader Graph</li><li>HLSL</li><li>VR</li></ul></div></a>
 </div>
 </section>
-<section class="categoria" id="vfx-y-shaders">
-<h2>VFX y shaders <span class="cuenta">3</span></h2>
-<p class="cat-desc">Efectos visuales, shaders y sistemas de partículas para Unity URP.</p>
+<section class="categoria" id="demos-y-proyectos">
+<h2>Demos y proyectos <span class="cuenta">1</span></h2>
+<p class="cat-desc">Demos de VR, benchmarks y proyectos de prueba.</p>
 <div class="rejilla">
-<a class="tarjeta" href="/proyectos/galaxy/" data-tags="galaxy space unity unity6 urp vfx vfx-graph" data-texto="Galaxy Galaxia con VFX Graph en Unity 6 URP. galaxy space unity unity6 urp vfx vfx-graph" data-video="/assets/previews/galaxy.mp4"><div class="tarjeta-media"><img src="/assets/previews/galaxy.jpg" alt="" loading="lazy" decoding="async"><span class="tarjeta-play" title="Con vídeo" aria-hidden="true"></span></div><div class="tarjeta-texto"><strong>Galaxy</strong><span>Galaxia con VFX Graph en Unity 6 URP.</span><ul class="tarjeta-tags"><li>VFX Graph</li></ul></div></a>
-<a class="tarjeta" href="/proyectos/speedlines/" data-tags="anime speed-lines unity unity6 urp vfx" data-texto="SpeedLines Líneas de velocidad estilo anime/cartoon para reforzar la sensación de velocidad. anime speed-lines unity unity6 urp vfx" data-video="/assets/previews/speedlines.mp4"><div class="tarjeta-media"><img src="/assets/previews/speedlines.jpg" alt="" loading="lazy" decoding="async"><span class="tarjeta-play" title="Con vídeo" aria-hidden="true"></span></div><div class="tarjeta-texto"><strong>SpeedLines</strong><span>Líneas de velocidad estilo anime/cartoon para reforzar la sensación de velocidad.</span></div></a>
-<a class="tarjeta" href="/proyectos/planckscale/" data-tags="physics-visualization unity unity6 urp vfx vfx-graph" data-texto="PlanckScale Sistema de VFX que representa la escala de Planck en Unity 6 URP. physics-visualization unity unity6 urp vfx vfx-graph" data-video="/assets/previews/planckscale.mp4"><div class="tarjeta-media"><img src="/assets/previews/planckscale.jpg" alt="" loading="lazy" decoding="async"><span class="tarjeta-play" title="Con vídeo" aria-hidden="true"></span></div><div class="tarjeta-texto"><strong>PlanckScale</strong><span>Sistema de VFX que representa la escala de Planck en Unity 6 URP.</span><ul class="tarjeta-tags"><li>VFX Graph</li></ul></div></a>
-</div>
-</section>
-<section class="categoria" id="herramientas-para-unity">
-<h2>Herramientas para Unity <span class="cuenta">2</span></h2>
-<p class="cat-desc">Paquetes de editor publicados en npm (UPM).</p>
-<div class="rejilla">
-<a class="tarjeta" href="/proyectos/discovernotes/" data-tags="documentation npm-package unity unity-editor unity6 upm" data-texto="DiscoverNotes Notas de documentación visual dentro de las escenas de Unity. documentation npm-package unity unity-editor unity6 upm"><div class="tarjeta-media"><img src="/assets/previews/discovernotes.jpg" alt="" loading="lazy" decoding="async"></div><div class="tarjeta-texto"><strong>DiscoverNotes</strong><span>Notas de documentación visual dentro de las escenas de Unity.</span><ul class="tarjeta-tags"><li>npm 1.4.0</li></ul></div></a>
-<a class="tarjeta" href="/proyectos/packagecreator/" data-tags="npm-package package-manager unity unity-editor unity6 upm" data-texto="PackageCreator Asistente de editor para crear paquetes UPM. npm-package package-manager unity unity-editor unity6 upm"><div class="tarjeta-media"><img src="/assets/previews/packagecreator.jpg" alt="" loading="lazy" decoding="async"></div><div class="tarjeta-texto"><strong>PackageCreator</strong><span>Asistente de editor para crear paquetes UPM.</span><ul class="tarjeta-tags"><li>npm 1.1.0</li></ul></div></a>
+<a class="tarjeta" href="/proyectos/vr-demo/" data-tags="vr meta-quest openxr urp unity6 shader-graph hlsl demo" data-texto="VR_Demo Proyecto base para experiencias VR en Quest 3, con dos demos de estilo dibujo animado. vr meta-quest openxr urp unity6 shader-graph hlsl demo" data-video="/assets/casos/vr-demo.mp4"><div class="tarjeta-media"><img src="/assets/casos/vr-demo.jpg" alt="" loading="lazy" decoding="async"><span class="tarjeta-play" title="Con vídeo" aria-hidden="true"></span></div><div class="tarjeta-texto"><strong>VR_Demo</strong><span>Proyecto base para experiencias VR en Quest 3, con dos demos de estilo dibujo animado.</span><ul class="tarjeta-tags"><li>Shader Graph</li><li>HLSL</li><li>VR</li></ul></div></a>
 </div>
 </section>
 <section class="categoria" id="utilidades-y-recursos">
-<h2>Utilidades y recursos <span class="cuenta">4</span></h2>
+<h2>Utilidades y recursos <span class="cuenta">1</span></h2>
 <p class="cat-desc">Herramientas fuera de Unity y recopilaciones de recursos.</p>
 <div class="rejilla">
 <a class="tarjeta" href="/proyectos/unity-ref-check/" data-tags="ci github-actions guid meta-files static-analysis unity unity6" data-texto="unity-ref-check Acción de GitHub que revisa proyectos Unity sin abrir Unity: .meta, GUID duplicados, referencias rotas y claves subidas por error. ci github-actions guid meta-files static-analysis unity unity6"><div class="tarjeta-media"><div class="sin-preview" style="--tono:262"><span>unity-ref-check</span></div></div><div class="tarjeta-texto"><strong>unity-ref-check</strong><span>Acción de GitHub que revisa proyectos Unity sin abrir Unity: .meta, GUID duplicados, referencias rotas y claves subidas por error.</span></div></a>
-<a class="tarjeta" href="/proyectos/editorvideo/" data-tags="csharp ffmpeg nvenc video-editor windows" data-texto="EditorVideo Editor de vídeo sencillo para Windows: recorta, comprime y exporta grabaciones de la Xbox Game Bar a MP4, WebM, GIF o MP3 con FFmpeg. csharp ffmpeg nvenc video-editor windows"><div class="tarjeta-media"><div class="sin-preview" style="--tono:326"><span>EditorVideo</span></div></div><div class="tarjeta-texto"><strong>EditorVideo</strong><span>Editor de vídeo sencillo para Windows: recorta, comprime y exporta grabaciones de la Xbox Game Bar a MP4, WebM, GIF o MP3 con FFmpeg.</span></div></a>
-<a class="tarjeta" href="/proyectos/tool-appscript-ovrmetrics/" data-tags="google-apps-script meta-quest ovr-metrics performance" data-texto="Tool_AppScript_OVRMetrics Apps Script para trabajar con los datos de OVR Metrics (Meta Quest). google-apps-script meta-quest ovr-metrics performance"><div class="tarjeta-media"><img src="/assets/previews/tool-appscript-ovrmetrics.jpg" alt="" loading="lazy" decoding="async"></div><div class="tarjeta-texto"><strong>Tool_AppScript_OVRMetrics</strong><span>Apps Script para trabajar con los datos de OVR Metrics (Meta Quest).</span></div></a>
-<a class="tarjeta" href="/proyectos/unity-resources/" data-tags="awesome-list resources unity" data-texto="Unity_Resources Colección organizada de enlaces, assets, scripts, shaders y herramientas para Unity. awesome-list resources unity"><div class="tarjeta-media"><div class="sin-preview" style="--tono:39"><span>Unity_Resources</span></div></div><div class="tarjeta-texto"><strong>Unity_Resources</strong><span>Colección organizada de enlaces, assets, scripts, shaders y herramientas para Unity.</span></div></a>
-</div>
-</section>
-<section class="categoria" id="tiempo-libre">
-<h2>Tiempo libre <span class="cuenta">1</span></h2>
-<p class="cat-desc">Mods y proyectos personales.</p>
-<div class="rejilla">
-<a class="tarjeta" href="/proyectos/hyhorde-arena-pve/" data-tags="hytale hytale-mod java pve" data-texto="HyHorde-Arena-PVE Mod de Hytale: hordas PVE por rondas en una arena, configurable desde una interfaz en el juego. hytale hytale-mod java pve"><div class="tarjeta-media"><div class="sin-preview" style="--tono:171"><span>HyHorde-Arena-PVE</span></div></div><div class="tarjeta-texto"><strong>HyHorde-Arena-PVE</strong><span>Mod de Hytale: hordas PVE por rondas en una arena, configurable desde una interfaz en el juego.</span></div></a>
 </div>
 </section>
 <section class="categoria" id="npm">
@@ -71,8 +49,8 @@ n_paquetes: 2
   ]
 }</code></pre></div></details>
 <div class="tabla"><table class="paquetes"><thead><tr><th>Paquete</th><th>Versión</th><th>Descripción</th></tr></thead><tbody>
-<tr data-tags="npm-package unity-editor" data-texto="com.jaimecamachodev.discovernotes Notas visuales de documentación para escenas, GameObjects y flujos de producción en Unity."><td><a href="/proyectos/discovernotes/">com.jaimecamachodev.discovernotes</a></td><td><a href="https://www.npmjs.com/package/com.jaimecamachodev.discovernotes">1.4.0</a></td><td>Notas visuales de documentación para escenas, GameObjects y flujos de producción en Unity.</td></tr>
-<tr data-tags="npm-package unity-editor" data-texto="com.jaimecamachodev.packagecreator Genera la estructura de un paquete UPM (package.json, asmdefs, documentación) y los scripts de release y firma."><td><a href="/proyectos/packagecreator/">com.jaimecamachodev.packagecreator</a></td><td><a href="https://www.npmjs.com/package/com.jaimecamachodev.packagecreator">1.1.0</a></td><td>Genera la estructura de un paquete UPM (package.json, asmdefs, documentación) y los scripts de release y firma.</td></tr>
+<tr data-tags="npm-package unity-editor" data-texto="com.jaimecamachodev.discovernotes Notas visuales de documentación para escenas, GameObjects y flujos de producción en Unity."><td><a href="https://www.npmjs.com/package/com.jaimecamachodev.discovernotes">com.jaimecamachodev.discovernotes</a></td><td><a href="https://www.npmjs.com/package/com.jaimecamachodev.discovernotes">1.4.0</a></td><td>Notas visuales de documentación para escenas, GameObjects y flujos de producción en Unity.</td></tr>
+<tr data-tags="npm-package unity-editor" data-texto="com.jaimecamachodev.packagecreator Genera la estructura de un paquete UPM (package.json, asmdefs, documentación) y los scripts de release y firma."><td><a href="https://www.npmjs.com/package/com.jaimecamachodev.packagecreator">com.jaimecamachodev.packagecreator</a></td><td><a href="https://www.npmjs.com/package/com.jaimecamachodev.packagecreator">1.1.0</a></td><td>Genera la estructura de un paquete UPM (package.json, asmdefs, documentación) y los scripts de release y firma.</td></tr>
 </tbody></table></div>
 </section>
 </div>

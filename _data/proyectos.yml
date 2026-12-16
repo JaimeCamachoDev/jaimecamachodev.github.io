@@ -2,7 +2,7 @@
 
 # Proyectos destacados: salen arriba, en grande y en este orden.
 # Solo se muestran los que sean públicos.
-destacados: [Galaxy, Tool_AppScript_OVRMetrics, DiscoverNotes]
+destacados: [VR_Demo]
 
 # Paquetes de npm que no salen en la tabla de la portada ni cuentan en la cifra,
 # aunque sigan publicados en npm.

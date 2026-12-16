@@ -16,7 +16,9 @@ layout: default
     <p class="proyecto-desc">{{ page.description | escape }}</p>
     {%- endif %}
     <div class="acciones">
+      {%- if page.github %}
       <a class="boton primario" href="{{ page.github }}">{{ t.ver_github }}</a>
+      {%- endif %}
       {%- if page.paquete %}
       <a class="boton" href="https://www.npmjs.com/package/{{ page.paquete.nombre }}">{{ t.ver_npm }} <span class="boton-dato">v{{ page.paquete.version }}</span></a>
       {%- endif %}

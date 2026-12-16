@@ -19,6 +19,7 @@ Do not edit those files by hand: they are overwritten. The **Actualizar portfoli
 | Add a repo or move it to another category | `_data/categorias.yml` |
 | Choose the featured projects on the home page | `_data/proyectos.yml` → `destacados` |
 | Hide an npm package from the home page | `_data/proyectos.yml` → `paquetes_ocultos` |
+| Show a project whose repo is private (no link to the code) | `_data/sin_repo.json`, with its media in `assets/casos/` |
 | Give a preview to a repo with no images in its README | `_data/proyectos.yml` → `previews` |
 | Spanish description of a repo | `_data/descripciones_es.yml` |
 | English description of an npm package, or an override for a repo | `_data/descripciones_en.yml` |

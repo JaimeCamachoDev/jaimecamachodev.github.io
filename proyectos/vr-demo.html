@@ -1,0 +1,33 @@
+---
+layout: "proyecto"
+title: "VR_Demo"
+description: "Proyecto base para experiencias VR en Quest 3, con dos demos de estilo dibujo animado."
+permalink: "/proyectos/vr-demo/"
+lang: "es"
+alterno: "/en/projects/vr-demo/"
+categoria: "Demos y proyectos"
+categoria_id: "demos-y-proyectos"
+topics: ["vr", "meta-quest", "openxr", "urp", "unity6", "shader-graph", "hlsl", "demo"]
+image: "/assets/casos/vr-demo.jpg"
+video: "/assets/casos/vr-demo.mp4"
+tono: 4
+readme_lang: "es"
+actualizado: "2026-11-08"
+---
+{% raw %}
+<h2>Qué es</h2>
+<p>Proyecto base para experiencias de realidad virtual en Meta Quest 3, con dos escenas de demostración de estilo dibujo animado: sombreado plano (<em>cel shading</em>) y contornos.</p>
+<video src="/assets/casos/vr-demo-1.mp4" poster="/assets/casos/vr-demo.jpg" controls muted loop preload="none" playsinline></video>
+<video src="/assets/casos/vr-demo-2.mp4" poster="/assets/casos/vr-demo-2.jpg" controls muted loop preload="none" playsinline></video>
+<h2>Qué incluye</h2>
+<ul>
+<li><strong>Shader Graph:</strong> <code>CelShadeLit</code>, <code>Outline</code>, <code>Outliner</code>, <code>StrokeEffect_Graph</code> y dos variantes de shader toon.</li>
+<li><strong>Sub Graphs:</strong> <code>LightingCelShadedNode</code> y <code>SpaceFog</code>.</li>
+<li><strong>HLSL:</strong> <code>LightingCelShaded</code>, el modelo de iluminación del sombreado plano.</li>
+<li><strong>Escenas:</strong> las dos demos de los vídeos, compiladas como APK para Quest 3.</li>
+</ul>
+<h2>Requisitos</h2>
+<ul><li>Unity 6 (6000.3) con Universal Render Pipeline (URP)</li><li>OpenXR y XR Hands</li></ul>
+<h2>Por qué no hay código</h2>
+<p>Las escenas usan personajes de «El viaje de Chihiro» y «Rick y Morty», que no son míos: es un trabajo de fan, sin relación con sus titulares. Por eso el repositorio es privado y aquí solo se enseña el resultado. Estoy preparando una versión con contenido propio.</p>
+{% endraw %}

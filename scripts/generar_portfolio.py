@@ -108,6 +108,12 @@ def idioma_readme(cuerpo):
     return "es" if len(_ES.findall(texto)) > len(_EN.findall(texto)) else "en"
 
 
+def load_sin_repo():
+    """Proyectos que se enseñan sin repo público: _data/sin_repo.json, por nombre de repo.
+    Cada uno trae su descripción y el cuerpo de su página en es/en, y sus imágenes en assets/casos/."""
+    return {x["repo"]: x for x in json.loads(leer("_data/sin_repo.json") or "[]")}
+
+
 def load_ajustes():
     """_data/proyectos.yml: «destacados: [..]», «paquetes_ocultos: [..]» y, bajo «previews:», líneas «  Repo: "url"»."""
     text = re.sub(r"(?m)^\s*#.*$", "", leer("_data/proyectos.yml"))
@@ -304,9 +310,20 @@ def collect():
             por_repo[m.group(1).lower()] = p
     manifiesto = json.loads(leer(f"{PREVIEWS}/manifest.json") or "{}")
     usados, cats = {}, []
+    sin_repo = load_sin_repo()
     for cat in load_categories():
         proyectos = []
         for repo in cat["repos"]:
+            manual = sin_repo.get(repo)
+            if manual:
+                # Sin repo público: la ficha sale de _data/sin_repo.json y no enlaza a GitHub
+                proyectos.append({"repo": repo, "slug": slug(repo), "manual": manual, "paquete": None,
+                                  "info": {"description": manual["en"]["descripcion"], "html_url": None,
+                                           "pushed_at": manual.get("actualizado") or ""},
+                                  "readme": {"es": manual["es"]["cuerpo"], "en": manual["en"]["cuerpo"]},
+                                  "img": manual.get("img"), "video": manual.get("video"),
+                                  "topics": manual.get("topics") or [], "tono": sum(repo.encode()) * 37 % 360})
+                continue
             info = get(f"https://api.github.com/repos/{USER}/{repo}")
             if not info or info.get("private") or info.get("archived") or info.get("fork") or info.get("disabled"):
                 continue
@@ -380,6 +397,8 @@ SPANISH = {}
 
 
 def descripcion(p, en, english):
+    if p.get("manual"):
+        return p["manual"]["en" if en else "es"]["descripcion"]
     # La descripción de GitHub está en inglés; la española sale de _data/descripciones_es.yml
     desc = p["info"].get("description") or ""
     return english.get(p["repo"], desc) if en else SPANISH.get(p["repo"], desc)
@@ -484,7 +503,7 @@ def build_proyectos(lang, cats, english):
                 "permalink": f'{t["base"]}{p["slug"]}/', "lang": lang, "alterno": f'{otro["base"]}{p["slug"]}/',
                 "github": info["html_url"], "categoria": titulo_cat, "categoria_id": slug(titulo_cat),
                 "topics": p["topics"], "image": p["img"], "video": p["video"], "tono": p["tono"],
-                "readme_lang": idioma_readme(p["readme"]),
+                "readme_lang": lang if p.get("manual") else idioma_readme(p["readme"]),
                 "licencia": (info.get("license") or {}).get("spdx_id"),
                 "actualizado": (info.get("pushed_at") or "")[:10] or None,
                 "web": info.get("homepage") if info.get("homepage") and "jaimecamachodev.github.io" not in info["homepage"] else None,
@@ -495,7 +514,7 @@ def build_proyectos(lang, cats, english):
             if datos["licencia"] == "NOASSERTION":
                 datos["licencia"] = None
             fichero = f'{p["slug"]}.html'
-            escribir(f'{t["carpeta"]}/{fichero}', frontmatter(datos) + proteger_liquid(p["readme"]) + "\n")
+            escribir(f'{t["carpeta"]}/{fichero}', frontmatter(datos) + proteger_liquid(p["readme"][lang] if p.get("manual") else p["readme"]) + "\n")
             hechos.add(fichero)
     carpeta = os.path.join(ROOT, t["carpeta"])
     for f in os.listdir(carpeta):
