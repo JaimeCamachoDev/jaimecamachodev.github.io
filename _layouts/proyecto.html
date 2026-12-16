@@ -84,7 +84,7 @@ layout: default
     </aside>
 
     <div class="readme">
-      {%- if t.readme_aviso != "" %}
+      {%- if page.readme_lang and page.readme_lang != page.lang and t.readme_aviso != "" %}
       <p class="aviso">{{ t.readme_aviso }}</p>
       {%- endif %}
       {{ content }}

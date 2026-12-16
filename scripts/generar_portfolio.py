@@ -92,6 +92,22 @@ def load_english():
             for m in re.finditer(r'(?m)^([\w.\-]+):\s*"(.*)"\s*$', leer("_data/descripciones_en.yml"))}
 
 
+def load_spanish():
+    """Descripciones en español: líneas «nombre: "texto"» de _data/descripciones_es.yml."""
+    return {m.group(1): m.group(2)
+            for m in re.finditer(r'(?m)^([\w.\-]+):\s*"(.*)"\s*$', leer("_data/descripciones_es.yml"))}
+
+
+_ES = re.compile(r"\b(el|la|los|las|del|para|con|una|que|por|cómo|qué|esta|este|se|es|y)\b", re.I)
+_EN = re.compile(r"\b(the|of|for|with|that|this|is|are|and|to|how|what|it|from|you)\b", re.I)
+
+
+def idioma_readme(cuerpo):
+    """«es» o «en», contando palabras corrientes de cada idioma fuera del código."""
+    texto = re.sub(r"(?s)<pre.*?</pre>|<code.*?</code>|<[^>]+>", " ", cuerpo or "")
+    return "es" if len(_ES.findall(texto)) > len(_EN.findall(texto)) else "en"
+
+
 def load_ajustes():
     """_data/proyectos.yml: «destacados: [..]» y, bajo «previews:», líneas «  Repo: "url"»."""
     text = re.sub(r"(?m)^\s*#.*$", "", leer("_data/proyectos.yml"))
@@ -358,9 +374,13 @@ def etiquetas(p, en):
     return [FILTROS_EN.get(tag, nombre) if en else nombre for tag, nombre in FILTROS if tag in p["topics"]]
 
 
+SPANISH = {}
+
+
 def descripcion(p, en, english):
+    # La descripción de GitHub está en inglés; la española sale de _data/descripciones_es.yml
     desc = p["info"].get("description") or ""
-    return english.get(p["repo"], desc) if en else desc
+    return english.get(p["repo"], desc) if en else SPANISH.get(p["repo"], desc)
 
 
 def card(p, t, en, english, grande=False):
@@ -462,6 +482,7 @@ def build_proyectos(lang, cats, english):
                 "permalink": f'{t["base"]}{p["slug"]}/', "lang": lang, "alterno": f'{otro["base"]}{p["slug"]}/',
                 "github": info["html_url"], "categoria": titulo_cat, "categoria_id": slug(titulo_cat),
                 "topics": p["topics"], "image": p["img"], "video": p["video"], "tono": p["tono"],
+                "readme_lang": idioma_readme(p["readme"]),
                 "licencia": (info.get("license") or {}).get("spdx_id"),
                 "actualizado": (info.get("pushed_at") or "")[:10] or None,
                 "web": info.get("homepage") if info.get("homepage") and "jaimecamachodev.github.io" not in info["homepage"] else None,
@@ -501,6 +522,7 @@ def main():
                 os.remove(os.path.join(carpeta, f))
         escribir(f"{PREVIEWS}/manifest.json", json.dumps(usados, indent=2, sort_keys=True) + "\n")
     english = load_english()
+    SPANISH.update(load_spanish())
     for lang, t in TEXTOS.items():
         shown = build_portada(lang, cats, pkgs, ajustes, english)
         build_proyectos(lang, cats, english)

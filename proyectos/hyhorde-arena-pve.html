@@ -10,40 +10,41 @@ categoria: "Tiempo libre"
 categoria_id: "tiempo-libre"
 topics: ["hytale", "hytale-mod", "java", "pve"]
 tono: 171
+readme_lang: "en"
 licencia: "MIT"
-actualizado: "2026-11-08"
+actualizado: "2026-12-16"
 ---
 {% raw %}
-<p dir="auto">Mod de hordas PVE por rondas para Hytale.<br>
-Version actual: <code>1.5.1</code>.</p>
-<h2 id="novedades-151">Novedades 1.5.1</h2>
+<p dir="auto">Round-based PVE horde mod for Hytale.<br>
+Current version: <code>1.5.1</code>.</p>
+<h2 id="whats-new-in-151">What's new in 1.5.1</h2>
 <ul dir="auto">
-<li>Compatibilidad con Update 4: <code>ServerVersion</code> fijada a <code>2026.03.26-89796e57b</code> para eliminar aviso de version objetivo no definida.</li>
-<li>Refactor de internacionalizacion para UI/HUD/comandos con prioridad de traduccion correcta al cambiar idioma.</li>
-<li>Ampliacion de diccionarios <code>pt/fr/de</code> para cubrir textos faltantes en editor, estado y ayuda.</li>
-<li>Ajustes de estabilidad en mensajes de UI para evitar rutas de texto sin traducir en idiomas no <code>es/en</code>.</li>
-<li>Guardado automatico del <code>arenaJoinRadius</code> desde la pestana de jugadores al mover el slider.</li>
+<li>Update 4 compatibility: <code>ServerVersion</code> pinned to <code>2026.03.26-89796e57b</code> to remove the warning about an undefined target version.</li>
+<li>Internationalization refactor for UI/HUD/commands, with the right translation priority when the language changes.</li>
+<li>Extended <code>pt/fr/de</code> dictionaries to cover missing strings in the editor, status and help.</li>
+<li>Stability fixes in UI messages to avoid untranslated text paths in languages other than <code>es/en</code>.</li>
+<li><code>arenaJoinRadius</code> is saved automatically from the players tab when the slider is moved.</li>
 </ul>
-<h2 id="comandos">Comandos</h2>
+<h2 id="commands">Commands</h2>
 <ul dir="auto">
-<li><code>/hordahelp</code> -&gt; ayuda rapida en chat.</li>
-<li><code>/hordeconfig</code> -&gt; abre la UI de configuracion (alias: <code>/hconfig</code>, <code>/hordecfg</code>, <code>/hordepve</code>, <code>/spawnve</code>, <code>/spawnpve</code>).</li>
-<li><code>/hordeconfig start</code> -&gt; inicia la horda.</li>
-<li><code>/hordeconfig stop</code> -&gt; detiene la horda y limpia enemigos de la sesion.</li>
-<li><code>/hordeconfig status</code> -&gt; muestra estado actual.</li>
-<li><code>/hordeconfig logs</code> -&gt; muestra ruta de logs.</li>
-<li><code>/hordeconfig setspawn</code> -&gt; guarda el centro de la horda en tu posicion.</li>
-<li><code>/hordeconfig enemy &lt;tipo&gt;</code> -&gt; cambia categoria de enemigos.</li>
-<li><code>/hordeconfig tipos</code> -&gt; diagnostico de categorias y roles detectados.</li>
-<li><code>/hordeconfig role &lt;rolNpc|auto&gt;</code> -&gt; fuerza rol NPC o vuelve a auto.</li>
-<li><code>/hordeconfig roles</code> -&gt; lista roles NPC disponibles.</li>
-<li><code>/hordeconfig reward &lt;rondas&gt;</code> -&gt; cada cuantas rondas se entrega recompensa.</li>
-<li><code>/hordeconfig spectator &lt;on|off&gt;</code> -&gt; marca preferencia espectador/jugador para el bloqueo al inicio.</li>
-<li><code>/hordeconfig player</code> -&gt; vuelve a modo jugador.</li>
-<li><code>/hordeconfig arearadius &lt;bloques&gt;</code> -&gt; radio de captura de participantes de arena.</li>
-<li><code>/hordareload config</code> -&gt; recarga configuraciones JSON del mod sin reiniciar.</li>
+<li><code>/hordahelp</code> -&gt; quick help in chat.</li>
+<li><code>/hordeconfig</code> -&gt; opens the configuration UI (aliases: <code>/hconfig</code>, <code>/hordecfg</code>, <code>/hordepve</code>, <code>/spawnve</code>, <code>/spawnpve</code>).</li>
+<li><code>/hordeconfig start</code> -&gt; starts the horde.</li>
+<li><code>/hordeconfig stop</code> -&gt; stops the horde and clears the session's enemies.</li>
+<li><code>/hordeconfig status</code> -&gt; shows the current status.</li>
+<li><code>/hordeconfig logs</code> -&gt; shows the log path.</li>
+<li><code>/hordeconfig setspawn</code> -&gt; saves the centre of the horde at your position.</li>
+<li><code>/hordeconfig enemy &lt;type&gt;</code> -&gt; changes the enemy category.</li>
+<li><code>/hordeconfig tipos</code> -&gt; diagnostics of the detected categories and roles.</li>
+<li><code>/hordeconfig role &lt;npcRole|auto&gt;</code> -&gt; forces an NPC role or goes back to auto.</li>
+<li><code>/hordeconfig roles</code> -&gt; lists the available NPC roles.</li>
+<li><code>/hordeconfig reward &lt;rounds&gt;</code> -&gt; how many rounds between rewards.</li>
+<li><code>/hordeconfig spectator &lt;on|off&gt;</code> -&gt; sets the spectator/player preference used for the lock at the start.</li>
+<li><code>/hordeconfig player</code> -&gt; goes back to player mode.</li>
+<li><code>/hordeconfig arearadius &lt;blocks&gt;</code> -&gt; radius used to pick up the arena's participants.</li>
+<li><code>/hordareload config</code> -&gt; reloads the mod's JSON configuration without a restart.</li>
 </ul>
-<h2 id="tipos-de-enemigo">Tipos de enemigo</h2>
+<h2 id="enemy-types">Enemy types</h2>
 <ul dir="auto">
 <li><code>random</code></li>
 <li><code>random-all</code></li>
@@ -54,66 +55,67 @@ Version actual: <code>1.5.1</code>.</p>
 <li><code>wild</code></li>
 <li><code>elementals</code></li>
 </ul>
-<p dir="auto">Nota: la disponibilidad real depende de los roles NPC de tu modpack. Usa <code>/hordeconfig tipos</code>.</p>
-<h2 id="flujo-rapido">Flujo rapido</h2>
+<p dir="auto">Note: what is actually available depends on the NPC roles in your modpack. Use <code>/hordeconfig tipos</code>.</p>
+<h2 id="quick-start">Quick start</h2>
 <ol dir="auto">
-<li>Ejecuta <code>/hordeconfig</code>.</li>
-<li>Pulsa <code>Usar mi posicion actual</code> o ejecuta <code>/hordeconfig setspawn</code>.</li>
-<li>Ajusta parametros por pestanas (<code>General</code>, <code>Horda</code>, <code>Jugadores</code>, <code>Sonidos</code>, <code>Recompensas</code>).</li>
-<li>En <code>Jugadores</code>, define <code>arearadius</code> y el modo de cada jugador (jugador/espectador/salir).</li>
-<li>Guarda con <code>Guardar config</code>.</li>
-<li>Inicia con <code>/hordeconfig start</code>.</li>
-<li>Deten con <code>/hordeconfig stop</code>.</li>
+<li>Run <code>/hordeconfig</code>.</li>
+<li>Press <code>Usar mi posicion actual</code> (use my current position) or run <code>/hordeconfig setspawn</code>.</li>
+<li>Adjust the parameters in each tab (<code>General</code>, <code>Horda</code>, <code>Jugadores</code>, <code>Sonidos</code>, <code>Recompensas</code>).</li>
+<li>In <code>Jugadores</code> (players), set <code>arearadius</code> and each player's mode (player/spectator/leave).</li>
+<li>Save with <code>Guardar config</code>.</li>
+<li>Start with <code>/hordeconfig start</code>.</li>
+<li>Stop with <code>/hordeconfig stop</code>.</li>
 </ol>
-<h2 id="configuracion-del-mod-json">Configuracion del mod (JSON)</h2>
-<p dir="auto">Todos los archivos viven en la carpeta de datos del plugin.</p>
+<p dir="auto">The tab and button names above are the Spanish ones; the UI also has an English translation (<code>language</code> in <code>horde-config.json</code>).</p>
+<h2 id="mod-configuration-json">Mod configuration (JSON)</h2>
+<p dir="auto">All the files live in the plugin's data folder.</p>
 <h3 id="1-horde-configjson">1) <code>horde-config.json</code></h3>
-<p dir="auto">Claves principales soportadas:</p>
+<p dir="auto">Main supported keys:</p>
 <ul dir="auto">
-<li>Spawn y arena: <code>spawnConfigured</code>, <code>worldName</code>, <code>spawnX</code>, <code>spawnY</code>, <code>spawnZ</code>, <code>minSpawnRadius</code>, <code>maxSpawnRadius</code>, <code>arenaJoinRadius</code>.</li>
-<li>Rondas y dificultad: <code>rounds</code>, <code>baseEnemiesPerRound</code>, <code>enemiesPerRoundIncrement</code>, <code>waveDelaySeconds</code>, <code>playerMultiplier</code>.</li>
-<li>Enemigos: <code>enemyType</code>, <code>npcRole</code>, <code>finalBossEnabled</code>, <code>enemyLevelMin</code>, <code>enemyLevelMax</code> (sistema de niveles WIP/desactivado).</li>
-<li>Idioma/UI: <code>language</code> (<code>es</code> o <code>en</code>).</li>
-<li>Recompensas: <code>rewardEveryRounds</code>, <code>rewardCategory</code>, <code>rewardItemId</code>, <code>rewardItemQuantity</code>.</li>
-<li>Sonidos: <code>roundStartSoundId</code>, <code>roundVictorySoundId</code>.</li>
+<li>Spawn and arena: <code>spawnConfigured</code>, <code>worldName</code>, <code>spawnX</code>, <code>spawnY</code>, <code>spawnZ</code>, <code>minSpawnRadius</code>, <code>maxSpawnRadius</code>, <code>arenaJoinRadius</code>.</li>
+<li>Rounds and difficulty: <code>rounds</code>, <code>baseEnemiesPerRound</code>, <code>enemiesPerRoundIncrement</code>, <code>waveDelaySeconds</code>, <code>playerMultiplier</code>.</li>
+<li>Enemies: <code>enemyType</code>, <code>npcRole</code>, <code>finalBossEnabled</code>, <code>enemyLevelMin</code>, <code>enemyLevelMax</code> (level system is WIP/disabled).</li>
+<li>Language/UI: <code>language</code> (<code>es</code> or <code>en</code>).</li>
+<li>Rewards: <code>rewardEveryRounds</code>, <code>rewardCategory</code>, <code>rewardItemId</code>, <code>rewardItemQuantity</code>.</li>
+<li>Sounds: <code>roundStartSoundId</code>, <code>roundVictorySoundId</code>.</li>
 </ul>
 <h3 id="2-enemy-categoriesjson">2) <code>enemy-categories.json</code></h3>
 <ul dir="auto">
-<li>Define categorias de horda y sus roles NPC.</li>
-<li>Permite configurar <code>finalBossRoles</code>.</li>
-<li>Permite excluir coincidencias por texto con <code>blockedRoleHints</code>.</li>
-<li>Plantilla base en <code>src/main/resources/enemy-categories.example.json</code>.</li>
+<li>Defines the horde categories and their NPC roles.</li>
+<li>Lets you configure <code>finalBossRoles</code>.</li>
+<li>Lets you exclude text matches with <code>blockedRoleHints</code>.</li>
+<li>Base template in <code>src/main/resources/enemy-categories.example.json</code>.</li>
 </ul>
 <h3 id="3-reward-itemsjson">3) <code>reward-items.json</code></h3>
 <ul dir="auto">
-<li>Define pool de items por categoria de recompensa.</li>
-<li>Alimenta el selector de recompensas de la UI.</li>
-<li>Compatible con <code>random</code> y <code>random_all</code>.</li>
-<li>Plantilla base en <code>src/main/resources/reward-items.example.json</code>.</li>
+<li>Defines the item pool for each reward category.</li>
+<li>Feeds the reward picker in the UI.</li>
+<li>Compatible with <code>random</code> and <code>random_all</code>.</li>
+<li>Base template in <code>src/main/resources/reward-items.example.json</code>.</li>
 </ul>
 <h3 id="4-horde-soundsjson">4) <code>horde-sounds.json</code></h3>
 <ul dir="auto">
-<li>Ajusta sugerencias y filtros para detectar sonidos de inicio/victoria.</li>
-<li>Campos: <code>roundStartHints</code>, <code>roundVictoryHints</code>, <code>roundStartBlockedKeywords</code>, <code>roundVictoryBlockedKeywords</code>, <code>weakKeywords</code>.</li>
-<li>Plantilla base en <code>src/main/resources/horde-sounds.example.json</code>.</li>
+<li>Tunes the hints and filters used to detect the start/victory sounds.</li>
+<li>Fields: <code>roundStartHints</code>, <code>roundVictoryHints</code>, <code>roundStartBlockedKeywords</code>, <code>roundVictoryBlockedKeywords</code>, <code>weakKeywords</code>.</li>
+<li>Base template in <code>src/main/resources/horde-sounds.example.json</code>.</li>
 </ul>
-<h2 id="recarga-de-configuracion">Recarga de configuracion</h2>
+<h2 id="reloading-the-configuration">Reloading the configuration</h2>
 <ul dir="auto">
-<li><code>Recargar config</code> en la UI o <code>/hordareload config</code> recarga <code>horde-config.json</code> y JSON externos.</li>
-<li>La recarga en caliente del <code>.jar</code> no esta soportada: para actualizar binario del mod hay que reiniciar servidor.</li>
+<li><code>Recargar config</code> in the UI or <code>/hordareload config</code> reloads <code>horde-config.json</code> and the external JSON files.</li>
+<li>Hot-reloading the <code>.jar</code> is not supported: to update the mod's binary you have to restart the server.</li>
 </ul>
 <h2 id="build">Build</h2>
 <div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto"><pre>.\<span class="pl-c1">gradlew.bat</span> <span class="pl-k">clean</span> jar</pre></div>
-<p dir="auto">Salida esperada:</p>
+<p dir="auto">Expected output:</p>
 <ul dir="auto">
 <li><code>build/libs/HyHorde-Arena-PVE-&lt;version&gt;.jar</code></li>
 </ul>
-<h2 id="troubleshooting-ui">Troubleshooting UI</h2>
+<h2 id="ui-troubleshooting">UI troubleshooting</h2>
 <ul dir="auto">
-<li>Guia de errores recurrentes de Custom UI: <code>docs/CUSTOM_UI_GUARDRAILS.md</code></li>
+<li>Guide to recurring Custom UI errors: <code>docs/CUSTOM_UI_GUARDRAILS.md</code></li>
 </ul>
-<h2 id="categorias-ui-selecciona-recompensa">Categorias UI (Selecciona Recompensa)</h2>
-<p dir="auto">Categorias oficiales usadas en el selector de recompensas y sus iconos:</p>
+<h2 id="ui-categories-reward-picker">UI categories (reward picker)</h2>
+<p dir="auto">Official categories used in the reward picker, and their icons:</p>
 <ul dir="auto">
 <li><code>Tools</code> -&gt; <code>../Icons/ItemCategories/Items-Tools.png</code></li>
 <li><code>Weapons</code> -&gt; <code>../Icons/ItemCategories/Items-Weapons.png</code></li>
@@ -122,9 +124,9 @@ Version actual: <code>1.5.1</code>.</p>
 <li><code>Potions</code> -&gt; <code>../Icons/ItemCategories/Items-Potion.png</code></li>
 <li><code>Ingredients</code> -&gt; <code>../Icons/ItemCategories/Items-Ingredients.png</code></li>
 </ul>
-<p dir="auto">Notas:</p>
+<p dir="auto">Notes:</p>
 <ul dir="auto">
-<li>Los iconos viven en <code>src/main/resources/Common/UI/Custom/Icons/ItemCategories/</code>.</li>
-<li>IDs de items validados para clasificacion (fuente de referencia): <code>Armor_*</code>, <code>Weapon_*</code>, <code>Tool_*</code>.</li>
+<li>The icons live in <code>src/main/resources/Common/UI/Custom/Icons/ItemCategories/</code>.</li>
+<li>Item IDs validated for classification (reference source): <code>Armor_*</code>, <code>Weapon_*</code>, <code>Tool_*</code>.</li>
 </ul>
 {% endraw %}

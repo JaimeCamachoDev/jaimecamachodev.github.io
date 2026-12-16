@@ -10,121 +10,124 @@ categoria: "Utilities and resources"
 categoria_id: "utilities-and-resources"
 topics: ["csharp", "ffmpeg", "nvenc", "video-editor", "windows"]
 tono: 326
+readme_lang: "en"
 licencia: "MIT"
-actualizado: "2026-11-06"
+actualizado: "2026-12-16"
 anterior: {"titulo": "unity-ref-check", "url": "/en/projects/unity-ref-check/"}
 siguiente: {"titulo": "Substance_Export", "url": "/en/projects/substance-export/"}
 ---
 {% raw %}
-<p dir="auto">Editor de vídeo sencillo para Windows, pensado para las grabaciones de la <strong>Xbox Game Bar</strong> (<code>Win</code>+<code>Alt</code>+<code>R</code>): recortar, comprimir, quitar o cambiar el audio y exportar a MP4, WebM, GIF o MP3.</p>
+<p dir="auto">A simple video editor for Windows, made for <strong>Xbox Game Bar</strong> recordings (<code>Win</code>+<code>Alt</code>+<code>R</code>): trim, compress, remove or replace the audio and export to MP4, WebM, GIF or MP3.</p>
 <ul dir="auto">
-<li>Usa <strong>FFmpeg nativo</strong> y la <strong>GPU NVIDIA (NVENC)</strong> si la hay: un tramo de 10 s de una grabación de 2560×1352 se exporta en ~2 s.</li>
-<li>Lista tus grabaciones recientes (<code>Vídeos\Captures</code>) y abre automáticamente cada grabación nueva al terminar de grabar.</li>
-<li>Guarda en <code>Vídeos\Editados</code>, y con <strong>Copiar archivo</strong> lo pegas directamente en Teams, Slack, WhatsApp o el correo.</li>
-<li>Sin instalar nada más: se compila con el <code>csc.exe</code> que trae Windows (.NET Framework 4.x) y la interfaz se abre en una ventana propia de Edge/Chrome.</li>
+<li>Uses <strong>native FFmpeg</strong> and the <strong>NVIDIA GPU (NVENC)</strong> when there is one: a 10 s section of a 2560×1352 recording exports in about 2 s.</li>
+<li>Lists your recent recordings (<code>Videos\Captures</code>) and opens each new recording automatically when you stop recording.</li>
+<li>Saves to <code>Videos\Editados</code>, and with <strong>Copiar archivo</strong> (copy file) you can paste the result straight into Teams, Slack, WhatsApp or an email.</li>
+<li>Nothing else to install: it is compiled with the <code>csc.exe</code> that ships with Windows (.NET Framework 4.x) and the interface opens in its own Edge/Chrome window.</li>
 </ul>
-<h2 id="descarga-sin-instalar-nada">Descarga (sin instalar nada)</h2>
+<h2 id="download-nothing-to-install">Download (nothing to install)</h2>
 <ol dir="auto">
-<li>Descarga <strong><code>EditorVideo-v…-portable-win64.zip</code></strong> desde <a href="https://github.com/JaimeCamachoDev/EditorVideo/releases/latest">Releases</a>.</li>
-<li>Descomprímelo donde quieras y abre <strong><code>EditorVideo.exe</code></strong>.</li>
+<li>Download <strong><code>EditorVideo-v…-portable-win64.zip</code></strong> from <a href="https://github.com/JaimeCamachoDev/EditorVideo/releases/latest">Releases</a>.</li>
+<li>Unzip it wherever you like and open <strong><code>EditorVideo.exe</code></strong>.</li>
 </ol>
-<p dir="auto">Ya incluye FFmpeg. Si Windows muestra «Windows protegió su PC» (la app no está firmada), pulsa <strong>Más información → Ejecutar de todas formas</strong>. Con <strong><code>Crear accesos directos.bat</code></strong> lo añades al Escritorio, al menú Inicio y a «Enviar a».</p>
-<p dir="auto">Requisitos: Windows 10/11 con Edge o Chrome (vienen de serie).</p>
-<h2 id="instalar-desde-el-código">Instalar desde el código</h2>
-<p dir="auto">Descarga FFmpeg y compila la app en tu equipo. Útil si quieres modificarla. Necesita conexión a internet la primera vez.</p>
-<p dir="auto"><strong>Opción A: sin git</strong></p>
+<p dir="auto">FFmpeg is included. If Windows shows “Windows protected your PC” (the app is not signed), click <strong>More info → Run anyway</strong>. <strong><code>Crear accesos directos.bat</code></strong> adds shortcuts to the Desktop, the Start menu and “Send to”.</p>
+<p dir="auto">Requirements: Windows 10/11 with Edge or Chrome (both come preinstalled).</p>
+<h2 id="install-from-source">Install from source</h2>
+<p dir="auto">Downloads FFmpeg and compiles the app on your machine. Useful if you want to modify it. It needs an internet connection the first time.</p>
+<p dir="auto"><strong>Option A: without git</strong></p>
 <ol dir="auto">
-<li>En GitHub pulsa <strong>Code → Download ZIP</strong>.</li>
-<li>Descomprímelo donde quieras que viva la app (por ejemplo <code>Documentos\EditorVideo</code>). La app se ejecuta desde esa carpeta, así que no la dejes en <code>Descargas</code> si sueles limpiarla.</li>
-<li>Doble clic en <strong><code>Instalar.bat</code></strong>.</li>
+<li>On GitHub click <strong>Code → Download ZIP</strong>.</li>
+<li>Unzip it where you want the app to live (for example <code>Documents\EditorVideo</code>). The app runs from that folder, so do not leave it in <code>Downloads</code> if you tend to clean that up.</li>
+<li>Double-click <strong><code>Instalar.bat</code></strong>.</li>
 </ol>
-<p dir="auto"><strong>Opción B: con git</strong></p>
+<p dir="auto"><strong>Option B: with git</strong></p>
 <div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto"><pre>git clone https:<span class="pl-k">//</span><span class="pl-c1">github.com</span><span class="pl-k">/</span>JaimeCamachoDev<span class="pl-k">/</span>EditorVideo.git
 cd EditorVideo
 .\<span class="pl-c1">Instalar.bat</span></pre></div>
-<p dir="auto">El instalador descarga FFmpeg 8.0.1 (<a href="https://www.gyan.dev/ffmpeg/builds/" rel="nofollow">gyan.dev</a>), compila <code>EditorVideo.exe</code> con el compilador que trae Windows y crea accesos directos en el Escritorio, el menú Inicio y <strong>Enviar a</strong>. Tarda un par de minutos, sobre todo por la descarga.</p>
-<p dir="auto">Para <strong>actualizar</strong> a una versión nueva: <code>git pull</code> (o descarga el ZIP otra vez encima) y vuelve a ejecutar <code>Instalar.bat</code>. Si mueves la carpeta, ejecútalo de nuevo para que los accesos directos apunten al sitio nuevo.</p>
+<p dir="auto">The installer downloads FFmpeg 8.0.1 (<a href="https://www.gyan.dev/ffmpeg/builds/" rel="nofollow">gyan.dev</a>), compiles <code>EditorVideo.exe</code> with the compiler that ships with Windows and creates shortcuts on the Desktop, in the Start menu and in <strong>Send to</strong>. It takes a couple of minutes, mostly for the download.</p>
+<p dir="auto">To <strong>update</strong> to a new version: <code>git pull</code> (or download the ZIP again on top) and run <code>Instalar.bat</code> again. If you move the folder, run it again so the shortcuts point to the new location.</p>
 <blockquote>
-<p dir="auto">Se usa FFmpeg 8.0.1 porque las versiones 8.1 y posteriores exigen el driver NVIDIA 610 o superior para NVENC.</p>
+<p dir="auto">FFmpeg 8.0.1 is used because versions 8.1 and later require NVIDIA driver 610 or newer for NVENC.</p>
 </blockquote>
-<h2 id="uso">Uso</h2>
+<h2 id="usage">Usage</h2>
 <ol dir="auto">
-<li>Deja el editor abierto mientras grabas con la Game Bar.</li>
-<li>Al parar la grabación aparece en <strong>Grabaciones recientes</strong> y se abre sola (se puede desactivar en el panel Exportar).</li>
-<li>Recorta con los tiradores azules o con <code>I</code> / <code>O</code> y pulsa <strong>Exportar</strong> (<code>Ctrl</code>+<code>E</code>).</li>
+<li>Leave the editor open while you record with the Game Bar.</li>
+<li>When you stop recording, the clip appears under <strong>Grabaciones recientes</strong> (recent recordings) and opens by itself (this can be turned off in the Export panel).</li>
+<li>Trim with the blue handles or with <code>I</code> / <code>O</code> and press <strong>Exportar</strong> (<code>Ctrl</code>+<code>E</code>).</li>
 </ol>
-<p dir="auto">También puedes hacer clic derecho en cualquier vídeo → <strong>Enviar a → Editor de Vídeo</strong>.</p>
+<p dir="auto">You can also right-click any video → <strong>Send to → Editor de Vídeo</strong>.</p>
 <markdown-accessiblity-table><table>
 <thead>
 <tr>
-<th>Atajo</th>
-<th>Acción</th>
+<th>Shortcut</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Espacio</code></td>
-<td>Reproducir / pausa</td>
+<td><code>Space</code></td>
+<td>Play / pause</td>
 </tr>
 <tr>
 <td><code>I</code> / <code>O</code></td>
-<td>Marcar inicio / fin</td>
+<td>Mark in / out</td>
 </tr>
 <tr>
 <td><code>←</code> <code>→</code></td>
-<td>Fotograma a fotograma</td>
+<td>Frame by frame</td>
 </tr>
 <tr>
 <td><code>Shift</code>+<code>←</code> <code>→</code></td>
-<td>Saltar 1 segundo</td>
+<td>Jump 1 second</td>
 </tr>
 <tr>
 <td><code>Ctrl</code>+<code>E</code></td>
-<td>Exportar</td>
+<td>Export</td>
 </tr>
 <tr>
 <td><code>Ctrl</code>+<code>O</code></td>
-<td>Abrir vídeo</td>
+<td>Open video</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<h2 id="cómo-está-hecho">Cómo está hecho</h2>
+<h2 id="how-it-is-built">How it is built</h2>
 <markdown-accessiblity-table><table>
 <thead>
 <tr>
-<th>Archivo</th>
-<th>Qué es</th>
+<th>File</th>
+<th>What it is</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>src/EditorVideo.cs</code></td>
-<td>Servidor local (solo <code>localhost</code>, protegido con token) que ejecuta FFmpeg, sirve el vídeo, lista grabaciones y abre los diálogos de Windows. Se cierra solo al cerrar la ventana.</td>
+<td>Local server (<code>localhost</code> only, protected with a token) that runs FFmpeg, serves the video, lists recordings and opens the Windows dialogs. It shuts down when the window is closed.</td>
 </tr>
 <tr>
 <td><code>app.html</code></td>
-<td>La interfaz.</td>
+<td>The interface.</td>
 </tr>
 <tr>
 <td><code>src/build.ps1</code></td>
-<td>Compila el <code>.exe</code> (<code>-Shortcuts</code> crea también los accesos directos).</td>
+<td>Compiles the <code>.exe</code> (<code>-Shortcuts</code> also creates the shortcuts).</td>
 </tr>
 <tr>
 <td><code>Instalar.bat</code> / <code>instalar.ps1</code></td>
-<td>Descarga FFmpeg, compila y crea los accesos directos.</td>
+<td>Download FFmpeg, compile and create the shortcuts.</td>
 </tr>
 <tr>
 <td><code>src/empaquetar.ps1</code></td>
-<td>Genera el ZIP portable de Releases en <code>dist/</code> (por ejemplo <code>-Version 2.1.0</code>).</td>
+<td>Builds the portable ZIP for Releases in <code>dist/</code> (for example <code>-Version 2.1.0</code>).</td>
 </tr>
 <tr>
 <td><code>portable/</code></td>
-<td>Archivos extra que van en el ZIP portable (<code>LEEME.txt</code>, <code>Crear accesos directos.bat</code>).</td>
+<td>Extra files that go into the portable ZIP (<code>LEEME.txt</code>, <code>Crear accesos directos.bat</code>).</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<p dir="auto">Tras cambiar <code>app.html</code> basta con reabrir la app; tras cambiar <code>EditorVideo.cs</code>, vuelve a ejecutar <code>src\build.ps1</code>.</p>
-<p dir="auto">Registro de diagnóstico: <code>%LOCALAPPDATA%\EditorVideo\registro.txt</code>.</p>
-<h2 id="desinstalar">Desinstalar</h2>
-<p dir="auto">Borra la carpeta de la app (o del repositorio), <code>%LOCALAPPDATA%\EditorVideo</code> y los accesos directos «Editor de Vídeo» del Escritorio, del menú Inicio y de la carpeta Enviar a (<code>Win</code>+<code>R</code> → <code>shell:sendto</code>).</p>
+<p dir="auto">After changing <code>app.html</code>, reopening the app is enough; after changing <code>EditorVideo.cs</code>, run <code>src\build.ps1</code> again.</p>
+<p dir="auto">Diagnostic log: <code>%LOCALAPPDATA%\EditorVideo\registro.txt</code>.</p>
+<h2 id="uninstall">Uninstall</h2>
+<p dir="auto">Delete the app folder (or the repository), <code>%LOCALAPPDATA%\EditorVideo</code> and the “Editor de Vídeo” shortcuts on the Desktop, in the Start menu and in the Send to folder (<code>Win</code>+<code>R</code> → <code>shell:sendto</code>).</p>
+<h2 id="license">License</h2>
+<p dir="auto"><a href="https://github.com/JaimeCamachoDev/EditorVideo/blob/main/LICENSE">MIT</a></p>
 {% endraw %}
