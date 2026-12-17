@@ -14,9 +14,9 @@ es:
       enlace: "/#demos-y-proyectos"
       ver: "Ver demos"
     - titulo: "Herramientas de editor"
-      texto: "Paquetes UPM publicados en npm para ordenar proyectos y acelerar la producción."
-      enlace: "/#herramientas-para-unity"
-      ver: "Ver herramientas"
+      texto: "Herramientas de editor en C# para ordenar proyectos y acelerar la producción."
+      enlace: "/#proyectos"
+      ver: "Ver proyectos"
   stack_titulo: "Con qué trabajo"
   stack:
     - grupo: "Motor y plataformas"
@@ -24,7 +24,7 @@ es:
     - grupo: "VFX y shaders"
       items: ["VFX Graph", "Shader Graph", "HLSL", "Sistemas de partículas", "VAT"]
     - grupo: "Herramientas"
-      items: ["C#", "UPM y npm", "GitHub Actions", "Substance Painter"]
+      items: ["C#", "UPM", "GitHub Actions", "Substance Painter"]
   contacto_titulo: "Contacto"
   contacto_texto: "¿Tienes un proyecto entre manos o una duda sobre alguna de las herramientas? Escríbeme."
 en:
@@ -41,9 +41,9 @@ en:
       enlace: "/en/#demos-and-projects"
       ver: "See the demos"
     - titulo: "Editor tools"
-      texto: "UPM packages published on npm to keep projects tidy and speed up production."
-      enlace: "/en/#unity-tools"
-      ver: "See the tools"
+      texto: "Editor tools in C# to keep projects tidy and speed up production."
+      enlace: "/en/#proyectos"
+      ver: "See the projects"
   stack_titulo: "What I work with"
   stack:
     - grupo: "Engine and platforms"
@@ -51,6 +51,6 @@ en:
     - grupo: "VFX and shaders"
       items: ["VFX Graph", "Shader Graph", "HLSL", "Particle systems", "VAT"]
     - grupo: "Tooling"
-      items: ["C#", "UPM and npm", "GitHub Actions", "Substance Painter"]
+      items: ["C#", "UPM", "GitHub Actions", "Substance Painter"]
   contacto_titulo: "Contact"
   contacto_texto: "Working on a project, or have a question about one of the tools? Get in touch."
